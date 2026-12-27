@@ -214,8 +214,11 @@ export default {
   },
 
   removeAction(actionId, cardRef, object) {
+    if (cardRef && !object) {
+      object = Props.getObject(cardRef.id);
+    }
     // find index and remove if present
-    if (!cardRef || !object.actions) {
+    if (!cardRef || !object || !object.actions) {
       console.log('no matching card or object has no actions', object);
       return;
     }

@@ -253,6 +253,27 @@ export default {
     cardsContainer.insertAdjacentHTML('beforeend', cardMarkup);
   },
 
+  refreshItemMarkup: function (cardId) {
+    const cardRef = document.getElementById(cardId);
+    const object = Props.getObject(cardId);
+    if (!cardRef || !object) return;
+
+    cardRef.querySelector('ul.items')?.remove();
+    cardRef
+      .querySelector('div.inner')
+      .insertAdjacentHTML('beforeend', '<ul class="items is--hidden"></ul>');
+
+    const updatedItemList = cardRef.querySelector('ul.items');
+    updatedItemList.innerHTML = '';
+    for (var i = 0; i < object.items.length; i += 1) {
+      updatedItemList.innerHTML += this.generateItemMarkup(
+        object.items[i].name,
+        object.items[i].amount,
+        i
+      );
+    }
+  },
+
   generateItemMarkup: function (name, amount, index) {
     /* a new building state "itemsReveald" is missing */
     /* after gathering + save + reload, items are hidden again */
