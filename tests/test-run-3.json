@@ -750,13 +750,6 @@
         "tick": 2504
     },
     {
-        "module": "Ui",
-        "type": "ui-button",
-        "action": "settings",
-        "selector": "#actions li.settings",
-        "tick": 2522
-    },
-    {
         "module": "Cards",
         "type": "cards-select-item",
         "selector": "[id=\"134\"] li.item:not(.is--hidden)[data-item=\"mushroom-1\"]",
@@ -3732,13 +3725,6 @@
         "type": "cards-select-action",
         "selector": "[id=\"141\"] .action-button[data-action=\"rest\"]",
         "tick": 13187
-    },
-    {
-        "module": "Ui",
-        "type": "ui-button",
-        "action": "settings",
-        "selector": "#actions li.settings",
-        "tick": 13274
     }
 ],
   "checkpoint": {

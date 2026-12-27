@@ -1,13 +1,6 @@
 {
   "recordedCommands":  [
     {
-        "module": "Ui",
-        "type": "ui-button",
-        "action": "settings",
-        "selector": "#actions li.settings",
-        "tick": 8
-    },
-    {
         "module": "Player",
         "type": "move-player",
         "key": "s",
@@ -2211,13 +2204,6 @@
         "type": "move-player",
         "key": "s",
         "tick": 7210
-    },
-    {
-        "module": "Ui",
-        "type": "ui-button",
-        "action": "settings",
-        "selector": "#actions li.settings",
-        "tick": 7263
     }
 ],
   "checkpoint": {
