@@ -181,6 +181,9 @@ export default {
           }
           additionInfo += '<span class="material-symbols-outlined energy">flash_on</span>';
         }
+        if (action.id === 'lure') {
+          additionInfo += '<br>60% success';
+        }
         additionInfo += '</span>';
       }
       if (action.id === 'sail') {

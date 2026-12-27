@@ -124,6 +124,7 @@ ul.actions .action-button:hover span.additional-locked,
 ul.actions .action-button:hover span.additional {
   opacity: 1;
   margin-top: 3px;
+  max-height: initial;
 }
 .card.hover-button .actions .action-button:not(:hover) {
   opacity: 0.75;
@@ -153,6 +154,7 @@ ul.actions .action-button span.additional {
 
 ul.actions .action-button span.additional {
   display: block;
+  max-height: 1em;
 }
 
 ul.actions {
