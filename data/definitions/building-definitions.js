@@ -40,7 +40,6 @@ export default {
       'signpost-8',
       'signpost-9',
     ],
-    place: ['milton', 'sobor'],
     train: ['train-wreck-2', 'train-wreck-1'],
     shop: ['market', 'gas-station'],
     industrial: ['tool-shed', 'garage'],
@@ -179,8 +178,6 @@ export default {
       items: ['branch', 'hawthorn', 'physalis', 'rosehip', 'mushroom-1', 'stone', 'straw-wheet'],
     },
     church: { locked: 2, spawn: 3, items: ['books', 'wine', 'bread-2'] },
-    milton: { locked: 0, spawn: 0, items: [] },
-    sobor: { locked: 0, spawn: 0, items: [] },
     'train-wreck-2': { locked: 0, spawn: 2, items: ['energy-pills', 'pincers', 'spanner'] },
     'train-wreck-1': {
       locked: 0,
