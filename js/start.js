@@ -12,12 +12,12 @@ import Cooking from './cooking.js';
 import RngUtils from './utils/rng-utils.js';
 import TimingUtils from './utils/timing-utils.js';
 import Preloading from './preloading.js';
+import WorldOrchestration from './world-orchestration.js';
 import {
   EventManager,
   EVENTS,
   GameState,
   PlayerManager,
-  MapManager,
   TutorialManager,
   ShipManager,
   ObjectState,
@@ -109,6 +109,12 @@ export default {
       Props.addWeaponToInventory('improvised-axe', 1, { durability: 2 });
       //Props.addWeaponToInventory('wooden-club', 1, { durability: 2 });
       /*
+      Player.setPlayerPosition(
+        Props.getGameProp('playerPosition').x,
+        Props.getGameProp('playerPosition').y
+      );
+      */
+      /*
       ObjectFactory.setupWeapon(
         Props.getGameProp('playerPosition').x,
         Props.getGameProp('playerPosition').y,
@@ -148,19 +154,12 @@ export default {
     Cooking.checkAllCookingModeCards();
     Crafting.checkCraftingPrerequisits();
 
-    // generate all buildings and zeds
-    MapManager.setupAllBuildings();
-    MapManager.setupAllZeds();
-    MapManager.setupAllNpc();
+    WorldOrchestration.setupMap('start');
+
     if (Props.getGameProp('tutorial')) {
       TutorialManager.setupTutorialMap();
     }
     TutorialManager.setupAllEvents();
-
-    Player.setPlayerPosition(
-      Props.getGameProp('playerPosition').x,
-      Props.getGameProp('playerPosition').y
-    );
 
     if (Props.getGameProp('character') === 'furbuddy') {
       const playerPosition = Props.getGameProp('playerPosition');

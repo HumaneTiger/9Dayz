@@ -28,46 +28,6 @@ export default {
   currentMapKey: 'start',
 
   /**
-   * Sets up the map based on the provided map key.
-   * @param {string} key - The key of the map to set up.
-   */
-  setupMap: function (key) {
-    /* Checklist:
-    Map-Konfiguration und Runtime-Zustand:
-    - Map auswählen und eine ungültige oder unvollständige Map-Konfiguration früh erkennen.
-    - Map-Größe und Pfad-Grid initialisieren. Das Grid sollte beim Laden neu aufgebaut werden, damit zur Map gehörende und zur Ship-Bewegung hinzugefügte Paths nicht aus einem vorherigen Zustand übernommen werden.
-    - Startposition der Karte/Viewport-Position setzen, einschließlich ihrer Referenzkoordinaten.
-    - Fog-of-war-Zustand initialisieren: aufgedeckte Koordinaten, Canvas-Maske und interne Uncover-Matrix.
-    - Angezeigte Locations initialisieren und Map-spezifische Location-Daten verfügbar machen.
-    Weltinhalt:
-    - Map-Instanzen für Gebäude und Zeds sowie die zugehörigen Paths anhand des Map-Namens einrichten.
-    - Statische NPCs einschließlich Captain und deren Position einrichten.
-    - Initiale Spielerposition aus der Map-Konfiguration setzen und die Spieleransicht/Viewport darauf ausrichten.
-    - Companion-Startposition berücksichtigen, falls sie je Map variieren soll.
-    - Ship-Hotspot und Ship-Position berücksichtigen. Der Hotspot muss zur sichtbaren Position des Schiffs auf dem Kartenbild passen.
-    - Ship-Paths berücksichtigen: sowohl die normalen Map-Paths als auch die Path-Änderungen beim Betreten und Verlassen des Schiffs. Die Umschaltung selbst bleibt ein Laufzeitvorgang.
-    Kartenansicht und Ebenen:
-    - Map-spezifische Kartenbilder laden. Aktuell sind die Ebenen fest in index.html:480-497 eingebunden:
-      - niedrige Ebene (map-low)
-      - mittlere Ebene (map-middle)
-      - hohe Ebene (map-high)
-      - Fog-/Grid-Bild sowie breite Abdeckung sind immer gleich (map-cover-wide)
-    - Ebenen gemeinsam wechseln, damit sie dieselbe Map, Skalierung und Koordinatenbasis verwenden.
-    - Fog-Canvas und Cover zurücksetzen, Maße bleiben immer gleich
-    - Map-Position und Transformation bleiben immer gleich.
-    - Das Ship Artwork ist immer gleich. Das ship-overlay beim Entern ist davon getrennte UI.
-
-    Ausgenommen sind wie besprochen Tiere und während des Spiels entstehende Gebäude. Die Tutorial-Sonderfälle gehören ebenfalls nicht in diese Liste.
-    */
-    this.setCurrentMap(key);
-    this.setupAllBuildings();
-    this.setupAllZeds();
-    this.setupMapPaths();
-    this.setupAllNpc();
-    // this.setupShip(); dynamisch zur laufzeit beim Betreten/Verlassen des Schiffs
-  },
-
-  /**
    * Sets the current map based on the provided map key.
    * @param {string} key - The key of the map to set as current.
    */

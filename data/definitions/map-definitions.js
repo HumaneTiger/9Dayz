@@ -27,6 +27,7 @@ const mapSize = { width: 49, height: 45 };
  * @property {Object} mapSize - The dimensions of the map (width and height)
  * @property {PathGrid} paths - 2D array where each [x][y] is a Coordinate (boolean) representing if a path exists
  * @property {MapPosition} mapPosition - The current position of the map with reference points and actual x, y coordinates
+ * @property {MapCoordinate} playerStartPosition - Initial player position on this map
  * @property {MapCoordinate} shipHotSpot - The position of the ship's hot spot on the map
  * @property {number[][]} uncoveredCoords - Runtime state: game coords that have been uncovered (fog removed)
  * @property {string[]} shownLocations - Runtime state: target location names that have been revealed on the map
@@ -49,6 +50,10 @@ export default {
       refY: 33,
       x: 0,
       y: -311,
+    },
+    playerStartPosition: {
+      x: 18,
+      y: 44,
     },
     shipHotSpot: {
       x: 31,

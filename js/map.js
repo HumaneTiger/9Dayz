@@ -20,10 +20,15 @@ for (var i = 0; i < uncoverMatrix.length; i += 1) {
 
 export default {
   init: function () {
-    MapManager.setupMapPaths();
     EventManager.on(EVENTS.NEW_OBJECTS_ADDED, ({ objectIds }) => {
       this.showObjectIconsByIds(objectIds);
     });
+  },
+
+  setMapImages: function (mapKey) {
+    map.querySelector('.map-high img').src = `./img/map/${mapKey}/high.png`;
+    map.querySelector('.map-middle img').src = `./img/map/${mapKey}/middle.png`;
+    map.querySelector('.map-low img').src = `./img/map/${mapKey}/low.jpg`;
   },
 
   showScoutMarkerFor: function (cardId) {
