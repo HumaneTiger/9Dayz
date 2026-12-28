@@ -83,6 +83,7 @@
   display: none;
 }
 .card .dead,
+.card .felled,
 .battle-card .dead {
   width: 100%;
   position: absolute;
@@ -91,6 +92,7 @@
 }
 .card.preview .dead,
 .card.dead .dead,
+.card.felled .felled,
 .battle-card.dead .dead {
   display: block;
 }
@@ -102,6 +104,7 @@
   display: none !important;
 }
 .card .dead img,
+.card.felled .felled img,
 .battle-card .dead img {
   width: 100%;
   height: auto;

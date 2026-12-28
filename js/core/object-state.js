@@ -85,6 +85,7 @@
  * @property {number|undefined} [maxHealth]
  * @property {string} [name]
  * @property {boolean} [preview]
+ * @property {boolean} [felled]
  * @property {boolean} removed
  * @property {boolean} [ready]
  * @property {boolean} [stationary]
@@ -146,6 +147,7 @@ export default {
       discovered: false,
       distance: null,
       preview: undefined,
+      felled: false,
       attack: undefined,
       defense: undefined,
       dead: undefined,

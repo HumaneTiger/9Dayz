@@ -65,6 +65,7 @@ export default async function simulateGathering(cardId, time, energy) {
       if (i + 1 < allItems.length) {
         allPreviews[i + 1].querySelector('.unknown').classList.add('is--hidden');
         allPreviews[i + 1].querySelector('.searching').classList.remove('is--hidden');
+        await TimingUtils.wait(timeout);
       }
       if (i + 1 === allItems.length) {
         ActionsOrchestration.endAction(cardId);
@@ -88,7 +89,6 @@ export default async function simulateGathering(cardId, time, energy) {
           Cards.renderCardDeck();
         }
       }
-      await TimingUtils.wait(timeout);
     }
   }
 }

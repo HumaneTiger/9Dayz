@@ -86,7 +86,7 @@ export default {
     }
 
     let cardMarkupPre =
-      `<div id="${id}" class="card ${object.locked ? 'locked ' : ''} ${object.dead ? 'dead ' : ''} ${object.preview ? 'preview ' : ''} ${object.group}" style="left: ${spawnLeft}px; top: ${spawnTop}px; transform: scale(0.4);" data-at-source="true">` +
+      `<div id="${id}" class="card ${object.locked ? 'locked ' : ''} ${object.felled ? 'felled ' : ''} ${object.dead ? 'dead ' : ''} ${object.preview ? 'preview ' : ''} ${object.group}" style="left: ${spawnLeft}px; top: ${spawnTop}px; transform: scale(0.4);" data-at-source="true">` +
       `<div class="inner">`;
 
     let cardMarkupBuilding =
@@ -95,7 +95,8 @@ export default {
       `<p class="activity glow is--hidden"></p>` +
       `<img class="motive" src="${this.getBuildingImageSource(buildingName, object.ready)}" ${buildingName === 'hammock' ? 'style="width: 110%; left: -10%; top: 86px;"' : ''}>` +
       `<div class="banner"><img src="./img/icons/buildings/${object.type}.png"></div>` +
-      `<div class="dead"><img src="./img/ui/preview.png"></div>`;
+      `<div class="dead"><img src="./img/ui/preview.png"></div>` +
+      `<div class="felled"><img src="./img/ui/felled.png"></div>`;
 
     let cardMarkupZombie =
       `<div class="attack">${object.attack}</div><div class="health">${object.defense}</div>` +
@@ -183,6 +184,8 @@ export default {
         }
         if (action.id === 'lure') {
           additionInfo += '<br>60% success';
+        } else if (action.id === 'read' || action.id === 'make-camp') {
+          additionInfo += '<br>Create Checkpoint';
         }
         additionInfo += '</span>';
       }
@@ -733,6 +736,7 @@ export default {
         cardRef.querySelector('p.activity')?.classList.remove('is--hidden');
         /* hide "dead" banner while activity is shown */
         cardRef.querySelector('div.dead')?.classList.add('is--hidden');
+        cardRef.querySelector('div.felled')?.classList.add('is--hidden');
       }
     }
   },
@@ -744,6 +748,7 @@ export default {
         cardRef.querySelector('p.activity').classList.add('is--hidden');
         /* show "dead" banner when activity has finished */
         cardRef.querySelector('div.dead')?.classList.remove('is--hidden');
+        cardRef.querySelector('div.felled')?.classList.remove('is--hidden');
       }
       cardRef.querySelector('ul.actions')?.classList.remove('is--hidden');
       if (cardRef.querySelector('ul.items')?.classList.contains('is--hidden')) {

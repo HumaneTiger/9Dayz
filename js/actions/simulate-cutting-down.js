@@ -12,8 +12,6 @@ export default async function simulateCuttingDown(cardId, time, energy) {
   Audio.sfx('chop-wood', 1600);
 
   const cardRef = Cards.getCardById(cardId);
-  Cards.removeAction('gather', cardRef);
-  Cards.removeAction('scout-area', cardRef);
 
   const object = Props.getObject(cardId);
   object.items = [
@@ -32,4 +30,9 @@ export default async function simulateCuttingDown(cardId, time, energy) {
   }
 
   await simulateGathering(cardId, time, energy);
+
+  object.felled = true;
+  cardRef.classList.add('felled');
+  /* other actions are obsolete when the tree has been felled */
+  Cards.removeAction('gather', cardRef);
 }
