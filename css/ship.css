@@ -1,7 +1,5 @@
 #ship-overlay {
   position: absolute;
-  top: -516px;
-  left: 1119px;
   width: 560px;
   height: 414px;
   background: url(../img/ui/ship-overlay.png) no-repeat;
