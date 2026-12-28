@@ -1,6 +1,7 @@
 import Props from './props.js';
 import Player from './player.js';
 import TimingUtils from './utils/timing-utils.js';
+import Audio from './audio.js';
 import {
   EventManager,
   EVENTS,
@@ -118,6 +119,8 @@ export default {
             item: item,
           });
         }
+        // play crafting sound
+        Audio.sfx('build-something');
       }
     } else if (navButton && leftMouseButton) {
       const panel = navButton.dataset.panel;
@@ -242,23 +245,28 @@ export default {
 
     /* update total crafting info */
     const craftingOptionsTotal = craftingOptionsPage1 + craftingOptionsPage2 + craftingOptionsPage3;
+    const craftingOptionsTotalShip = craftingOptionsPage3;
+    const craftingOptionsTotalPrev = craftingOptions.total;
     if (
       craftingOptionsTotal !== craftingOptions.total ||
-      craftingOptionsPage3 !== craftingOptions.totalShip
+      craftingOptionsTotalShip !== craftingOptions.totalShip
     ) {
       craftingOptions.total = craftingOptionsTotal;
-      craftingOptions.totalShip = craftingOptionsPage3;
-      this.craftingChangeFeedback();
+      craftingOptions.totalShip = craftingOptionsTotalShip;
+      this.craftingChangeFeedback(craftingOptionsTotal > craftingOptionsTotalPrev);
     }
   },
 
-  craftingChangeFeedback: async function () {
+  craftingChangeFeedback: async function (up = false) {
     if (GameState.getGameProp('onBoard')) {
       document.getElementById('crafting-total').textContent =
         craftingOptions.total - craftingOptions.totalShip + `+${craftingOptions.totalShip}`;
     } else {
       document.getElementById('crafting-total').textContent =
         craftingOptions.total - craftingOptions.totalShip;
+    }
+    if (up) {
+      Audio.sfx('crafting-up');
     }
     document.querySelector('#actions .craft').classList.add('transfer');
     await TimingUtils.waitForTransition(document.querySelector('#actions .craft'));

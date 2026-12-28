@@ -81,7 +81,11 @@ export default {
         if (items[item][0] === 'drink') {
           Audio.sfx('drink', 0, 0.7);
         } else if (items[item][0] === 'eat') {
-          Audio.sfx('eat-' + Math.floor(Math.random() * 2 + 1), 0, 0.7);
+          if (item === 'energy-pills') {
+            Audio.sfx('pills', 0, 0.5);
+          } else {
+            Audio.sfx('eat-' + Math.floor(Math.random() * 2 + 1), 0, 0.7);
+          }
         }
         if (itemProps.food || itemProps.drink || itemProps.energy) {
           Props.addItemToInventory(item, -1);
