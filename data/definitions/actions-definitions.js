@@ -164,6 +164,12 @@ export default {
       delay: 1000,
       label: 'reading',
     },
+    'make-camp': {
+      method: 'reading',
+      oneTime: true,
+      delay: 1000,
+      label: 'making camp',
+    },
     drink: {
       method: 'drinking',
       oneTime: false,
@@ -351,7 +357,6 @@ export default {
     ],
     tree: [
       { id: 'gather', label: 'gather', time: 15, energy: -5 },
-      { id: 'scout-area', label: 'scout area', time: 30 },
       { id: 'cut-down', label: 'cut down', time: 25, energy: -25, excludeObjects: ['big-tree'] },
       {
         id: 'rest',
@@ -484,6 +489,13 @@ export default {
         time: 120,
         energy: 60,
         forCharactersOnly: ['treehugger'],
+        excludeObjects: ['log-cabine', 'outhouse', 'seating', 'charred-cabine', 'plant-pot'],
+      },
+      {
+        id: 'make-camp',
+        label: 'make camp',
+        time: 1,
+        energy: -5,
         excludeObjects: ['log-cabine', 'outhouse', 'seating', 'charred-cabine', 'plant-pot'],
       },
     ],
