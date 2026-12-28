@@ -38,7 +38,10 @@ export default {
 
   boardShip: async function () {
     if (!playerContainer || !shipOverlay) return;
-    MapManager.setupShipPaths();
+    MapManager.setupShip();
+    const overlayPosition = MapManager.getShipOverlayPosition();
+    shipOverlay.style.left = `${overlayPosition.left}px`;
+    shipOverlay.style.top = `${overlayPosition.top}px`;
     const playerPosition = GameState.getGameProp('playerPosition');
     shipOverlay.classList.remove('is--hidden');
     playerPosition.y -= 1;
@@ -52,7 +55,7 @@ export default {
 
   leaveShip: async function () {
     if (!playerContainer || !shipOverlay) return;
-    MapManager.removeShipPaths();
+    MapManager.removeShip();
     shipOverlay.classList.remove('is--visible');
     const playerPosition = GameState.getGameProp('playerPosition');
     playerContainer.classList.remove('onboard');

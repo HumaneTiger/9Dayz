@@ -2,9 +2,17 @@
 
 /**
  * @import { GameMap, MapCoordinate, MapPosition } from '../../data/definitions/map-definitions.js'
+ * @import { PathInstances as PathInstance } from '../../data/map/path-instances.js'
+ * @import { ShipOverlayPosition } from '../../data/map/ship-instances.js'
  */
 
-import { BuildingInstances, ZombieInstances, PathInstances, PathUtils } from '../../data/index.js';
+import {
+  BuildingInstances,
+  ZombieInstances,
+  PathInstances,
+  ShipInstances,
+  PathUtils,
+} from '../../data/index.js';
 import { MapDefinitions } from '../../data/definitions/index.js';
 import ObjectFactory from './object-factory.js';
 import { GameState, EventManager, EVENTS } from './index.js';
@@ -18,6 +26,46 @@ export default {
   currentMap: MapDefinitions['start'],
   /** @type {string} */
   currentMapKey: 'start',
+
+  /**
+   * Sets up the map based on the provided map key.
+   * @param {string} key - The key of the map to set up.
+   */
+  setupMap: function (key) {
+    /* Checklist:
+    Map-Konfiguration und Runtime-Zustand:
+    - Map auswählen und eine ungültige oder unvollständige Map-Konfiguration früh erkennen.
+    - Map-Größe und Pfad-Grid initialisieren. Das Grid sollte beim Laden neu aufgebaut werden, damit zur Map gehörende und zur Ship-Bewegung hinzugefügte Paths nicht aus einem vorherigen Zustand übernommen werden.
+    - Startposition der Karte/Viewport-Position setzen, einschließlich ihrer Referenzkoordinaten.
+    - Fog-of-war-Zustand initialisieren: aufgedeckte Koordinaten, Canvas-Maske und interne Uncover-Matrix.
+    - Angezeigte Locations initialisieren und Map-spezifische Location-Daten verfügbar machen.
+    Weltinhalt:
+    - Map-Instanzen für Gebäude und Zeds sowie die zugehörigen Paths anhand des Map-Namens einrichten.
+    - Statische NPCs einschließlich Captain und deren Position einrichten.
+    - Initiale Spielerposition aus der Map-Konfiguration setzen und die Spieleransicht/Viewport darauf ausrichten.
+    - Companion-Startposition berücksichtigen, falls sie je Map variieren soll.
+    - Ship-Hotspot und Ship-Position berücksichtigen. Der Hotspot muss zur sichtbaren Position des Schiffs auf dem Kartenbild passen.
+    - Ship-Paths berücksichtigen: sowohl die normalen Map-Paths als auch die Path-Änderungen beim Betreten und Verlassen des Schiffs. Die Umschaltung selbst bleibt ein Laufzeitvorgang.
+    Kartenansicht und Ebenen:
+    - Map-spezifische Kartenbilder laden. Aktuell sind die Ebenen fest in index.html:480-497 eingebunden:
+      - niedrige Ebene (map-low)
+      - mittlere Ebene (map-middle)
+      - hohe Ebene (map-high)
+      - Fog-/Grid-Bild sowie breite Abdeckung sind immer gleich (map-cover-wide)
+    - Ebenen gemeinsam wechseln, damit sie dieselbe Map, Skalierung und Koordinatenbasis verwenden.
+    - Fog-Canvas und Cover zurücksetzen, Maße bleiben immer gleich
+    - Map-Position und Transformation bleiben immer gleich.
+    - Das Ship Artwork ist immer gleich. Das ship-overlay beim Entern ist davon getrennte UI.
+
+    Ausgenommen sind wie besprochen Tiere und während des Spiels entstehende Gebäude. Die Tutorial-Sonderfälle gehören ebenfalls nicht in diese Liste.
+    */
+    this.setCurrentMap(key);
+    this.setupAllBuildings();
+    this.setupAllZeds();
+    this.setupMapPaths();
+    this.setupAllNpc();
+    // this.setupShip(); dynamisch zur laufzeit beim Betreten/Verlassen des Schiffs
+  },
 
   /**
    * Sets the current map based on the provided map key.
@@ -63,52 +111,70 @@ export default {
   },
 
   /**
+   * Sets up paths based on the provided path instance.
+   * @param {PathInstance} pathInstance - The path instance containing path coordinates.
+   */
+
+  setupPaths: function (pathInstance) {
+    this.applyPaths(pathInstance, true);
+  },
+
+  /**
+   * Applies or reverses a path configuration.
+   * @param {PathInstance} pathInstance
+   * @param {boolean} addPaths
+   */
+  applyPaths: function (pathInstance, addPaths) {
+    const mapKey = this.getMapKey();
+    pathInstance.vertical.forEach(path => {
+      PathUtils.setupPathVer(mapKey, path.x, path.y1, path.y2, addPaths);
+    });
+    pathInstance.horizontal.forEach(path => {
+      PathUtils.setupPathHor(mapKey, path.x1, path.x2, path.y, addPaths);
+    });
+    pathInstance.diagonalDown.forEach(path => {
+      PathUtils.setupPathDiaDown(mapKey, path.x1, path.x2, path.y, addPaths);
+    });
+    pathInstance.diagonalUp.forEach(path => {
+      PathUtils.setupPathDiaUp(mapKey, path.x1, path.x2, path.y, addPaths);
+    });
+    pathInstance.single.forEach(path => {
+      if (addPaths) {
+        PathUtils.setupPath(mapKey, path.x, path.y);
+      } else {
+        PathUtils.removePath(mapKey, path.x, path.y);
+      }
+    });
+    pathInstance.remove.forEach(path => {
+      if (addPaths) {
+        PathUtils.removePath(mapKey, path.x, path.y);
+      } else {
+        PathUtils.setupPath(mapKey, path.x, path.y);
+      }
+    });
+  },
+
+  /**
    * Initializes the map with paths
    * @returns {void}
    */
-  setupAllPaths: function () {
-    // Setup all paths from imported JSON
-    // todo: provide path instances for current map (dynamic map loading)
-    PathInstances[this.currentMapKey].vertical.forEach(path => {
-      PathUtils.setupPathVer(this.getMapKey(), path.x, path.y1, path.y2);
-    });
-    PathInstances[this.currentMapKey].horizontal.forEach(path => {
-      PathUtils.setupPathHor(this.getMapKey(), path.x1, path.x2, path.y);
-    });
-    PathInstances[this.currentMapKey].diagonalDown.forEach(path => {
-      PathUtils.setupPathDiaDown(this.getMapKey(), path.x1, path.x2, path.y);
-    });
-    PathInstances[this.currentMapKey].diagonalUp.forEach(path => {
-      PathUtils.setupPathDiaUp(this.getMapKey(), path.x1, path.x2, path.y);
-    });
-    PathInstances[this.currentMapKey].single.forEach(path => {
-      PathUtils.setupPath(this.getMapKey(), path.x, path.y);
-    });
-    PathInstances[this.currentMapKey].remove.forEach(path => {
-      PathUtils.removePath(this.getMapKey(), path.x, path.y);
-    });
+  setupMapPaths: function () {
+    this.setupPaths(PathInstances[this.currentMapKey]);
   },
 
-  setupShipPaths: function () {
-    // todo: make this dynamic for other maps (based only on add and remove)
-    PathUtils.setupPath(this.getMapKey(), 30, 6);
-    PathUtils.setupPathHor(this.getMapKey(), 30, 33, 7);
-    PathUtils.setupPathHor(this.getMapKey(), 30, 33, 5);
-    PathUtils.removePath(this.getMapKey(), 29, 8);
+  setupShip: function () {
+    this.setupPaths(ShipInstances[this.currentMapKey].departure.paths);
   },
 
-  removeShipPaths: function () {
-    // todo: make this dynamic for other maps (based only on add and remove)
-    PathUtils.removePath(this.getMapKey(), 30, 6);
-    PathUtils.removePath(this.getMapKey(), 30, 7);
-    PathUtils.removePath(this.getMapKey(), 31, 7);
-    PathUtils.removePath(this.getMapKey(), 32, 7);
-    PathUtils.removePath(this.getMapKey(), 33, 7);
-    PathUtils.removePath(this.getMapKey(), 30, 5);
-    PathUtils.removePath(this.getMapKey(), 31, 5);
-    PathUtils.removePath(this.getMapKey(), 32, 5);
-    PathUtils.removePath(this.getMapKey(), 33, 5);
-    PathUtils.setupPath(this.getMapKey(), 29, 8);
+  removeShip: function () {
+    this.applyPaths(ShipInstances[this.currentMapKey].departure.paths, false);
+  },
+
+  /**
+   * @returns {ShipOverlayPosition} - the ship overlay position for the current map
+   */
+  getShipOverlayPosition: function () {
+    return ShipInstances[this.currentMapKey].departure.overlay;
   },
 
   /**

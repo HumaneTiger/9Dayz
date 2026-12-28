@@ -20,7 +20,7 @@ for (var i = 0; i < uncoverMatrix.length; i += 1) {
 
 export default {
   init: function () {
-    MapManager.setupAllPaths();
+    MapManager.setupMapPaths();
     EventManager.on(EVENTS.NEW_OBJECTS_ADDED, ({ objectIds }) => {
       this.showObjectIconsByIds(objectIds);
     });

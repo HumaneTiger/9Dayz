@@ -16,10 +16,11 @@ export default {
    * @param {number} x
    * @param {number} y1
    * @param {number} y2
+   * @param {boolean} [exists=true]
    */
-  setupPathVer: function (mapKey, x, y1, y2) {
+  setupPathVer: function (mapKey, x, y1, y2, exists = true) {
     for (var vert = y1; vert <= y2; vert += 1) {
-      MapDefinitions[mapKey].paths[x][vert] = true;
+      MapDefinitions[mapKey].paths[x][vert] = exists;
     }
   },
 
@@ -28,10 +29,11 @@ export default {
    * @param {number} x1
    * @param {number} x2
    * @param {number} y
+   * @param {boolean} [exists=true]
    */
-  setupPathHor: function (mapKey, x1, x2, y) {
+  setupPathHor: function (mapKey, x1, x2, y, exists = true) {
     for (var hor = x1; hor <= x2; hor += 1) {
-      MapDefinitions[mapKey].paths[hor][y] = true;
+      MapDefinitions[mapKey].paths[hor][y] = exists;
     }
   },
 
@@ -40,10 +42,11 @@ export default {
    * @param {number} x1
    * @param {number} x2
    * @param {number} y
+   * @param {boolean} [exists=true]
    */
-  setupPathDiaDown: function (mapKey, x1, x2, y) {
+  setupPathDiaDown: function (mapKey, x1, x2, y, exists = true) {
     for (var dia = 0; dia <= x2 - x1; dia += 1) {
-      MapDefinitions[mapKey].paths[x1 + dia][y + dia] = true;
+      MapDefinitions[mapKey].paths[x1 + dia][y + dia] = exists;
     }
   },
 
@@ -52,10 +55,11 @@ export default {
    * @param {number} x1
    * @param {number} x2
    * @param {number} y
+   * @param {boolean} [exists=true]
    */
-  setupPathDiaUp: function (mapKey, x1, x2, y) {
+  setupPathDiaUp: function (mapKey, x1, x2, y, exists = true) {
     for (var dia = 0; dia <= x2 - x1; dia += 1) {
-      MapDefinitions[mapKey].paths[x1 + dia][y - dia] = true;
+      MapDefinitions[mapKey].paths[x1 + dia][y - dia] = exists;
     }
   },
 
