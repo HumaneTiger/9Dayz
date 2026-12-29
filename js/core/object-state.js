@@ -100,26 +100,12 @@
  * @export
  */
 
-import GameState from './game-state.js';
-
-const mapSize = GameState.getGameProp('mapSize');
+import WorldState from './world-state.js';
 
 /**
  * @typedef {number[]} ObjectIdList
  * @export
  */
-
-// create 2D array with map size for object ids at positions
-/** @type {ObjectIdList[][]} */
-var objectIdsAt = Array.from({ length: mapSize.width }, () => new Array(mapSize.height));
-
-/**
- * ObjectState manages the state of all game objects, including their properties and their positions on the map.
- * @type {GameObject[]}
- */
-var objects = [];
-var objectsIdCounter = 0;
-var zedCounter = 1;
 
 export default {
   /**
@@ -171,6 +157,7 @@ export default {
    * @returns {ObjectIdList|undefined}
    */
   getObjectIdsAt: function (x, y) {
+    const objectIdsAt = WorldState.getActiveMapWorldState().objectIdsAt;
     if (objectIdsAt[x]) {
       return objectIdsAt[x][y];
     }
@@ -211,6 +198,7 @@ export default {
    * @param {number} id
    */
   removeObjectIdAt: function (x, y, id) {
+    const objectIdsAt = WorldState.getActiveMapWorldState().objectIdsAt;
     if (objectIdsAt[x] && objectIdsAt[x][y]) {
       const index = objectIdsAt[x][y].indexOf(id);
       if (index > -1) {
@@ -295,7 +283,9 @@ export default {
    * @returns {number}
    */
   addObjectIdAt: function (x, y) {
-    const id = objectsIdCounter;
+    const worldState = WorldState.getActiveMapWorldState();
+    const id = WorldState.getNextObjectId();
+    const objectIdsAt = worldState.objectIdsAt;
     if (!objectIdsAt[x]) {
       objectIdsAt[x] = [];
     }
@@ -303,7 +293,6 @@ export default {
       objectIdsAt[x][y] = [];
     }
     objectIdsAt[x][y].push(id);
-    objectsIdCounter += 1;
     return id;
   },
 
@@ -312,7 +301,7 @@ export default {
    * @returns {GameObject}
    */
   getObject: function (id) {
-    return objects[id];
+    return WorldState.getActiveMapWorldState().objects[id];
   },
 
   /**
@@ -321,14 +310,14 @@ export default {
    * @returns {void}
    */
   setObject: function (id, data) {
-    objects[id] = data;
+    WorldState.getActiveMapWorldState().objects[id] = data;
   },
 
   /**
    * @returns {GameObject[]}
    */
   getAllObjects: function () {
-    return objects;
+    return WorldState.getActiveMapWorldState().objects;
   },
 
   /**
@@ -336,14 +325,21 @@ export default {
    * @returns {void}
    */
   setAllObjects: function (newObjects) {
-    objects = newObjects;
+    /** @type {GameObject[]} */
+    const restoredObjects = [];
+    newObjects.forEach((object, id) => {
+      if (object !== null && object !== undefined) {
+        restoredObjects[id] = object;
+      }
+    });
+    WorldState.getActiveMapWorldState().objects = restoredObjects;
   },
 
   /**
    * @returns {ObjectIdList[][]}
    */
   getAllObjectIdsAt: function () {
-    return objectIdsAt;
+    return WorldState.getActiveMapWorldState().objectIdsAt;
   },
 
   /**
@@ -351,14 +347,14 @@ export default {
    * @returns {void}
    */
   setAllObjectIdsAt: function (newObjectIdsAt) {
-    objectIdsAt = newObjectIdsAt;
+    WorldState.getActiveMapWorldState().objectIdsAt = newObjectIdsAt;
   },
 
   /**
    * @returns {number}
    */
   getObjectsIdCounter: function () {
-    return objectsIdCounter;
+    return WorldState.getNextObjectIdValue();
   },
 
   /**
@@ -366,14 +362,14 @@ export default {
    * @returns {void}
    */
   setObjectsIdCounter: function (value) {
-    objectsIdCounter = value;
+    WorldState.setNextObjectIdValue(value);
   },
 
   /**
    * @returns {number}
    */
   getZedCounter: function () {
-    return zedCounter;
+    return WorldState.getActiveMapWorldState().zedCounter;
   },
 
   /**
@@ -381,6 +377,6 @@ export default {
    * @returns {void}
    */
   setZedCounter: function (value) {
-    zedCounter = value;
+    WorldState.getActiveMapWorldState().zedCounter = value;
   },
 };

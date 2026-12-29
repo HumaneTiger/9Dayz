@@ -13,8 +13,8 @@ import {
   ShipInstances,
   PathUtils,
 } from '../../data/index.js';
-import { MapDefinitions } from '../../data/definitions/index.js';
 import ObjectFactory from './object-factory.js';
+import WorldState from './world-state.js';
 import { GameState, EventManager, EVENTS } from './index.js';
 
 /**
@@ -22,18 +22,28 @@ import { GameState, EventManager, EVENTS } from './index.js';
  * Also modifies object properties based on the selected character's definition.
  */
 export default {
-  /** @type {GameMap} */
-  currentMap: MapDefinitions['start'],
-  /** @type {string} */
-  currentMapKey: 'start',
+  get currentMap() {
+    return WorldState.getActiveMapWorldState().map;
+  },
+
+  get currentMapKey() {
+    return WorldState.getActiveMapKey();
+  },
 
   /**
    * Sets the current map based on the provided map key.
    * @param {string} key - The key of the map to set as current.
    */
   setCurrentMap: function (key) {
-    this.currentMap = MapDefinitions[key];
-    this.currentMapKey = key;
+    WorldState.activateMap(key);
+  },
+
+  isCurrentMapInitialized: function () {
+    return WorldState.isActiveMapInitialized();
+  },
+
+  markCurrentMapInitialized: function () {
+    WorldState.markActiveMapInitialized();
   },
 
   /**
@@ -85,31 +95,31 @@ export default {
    * @param {boolean} addPaths
    */
   applyPaths: function (pathInstance, addPaths) {
-    const mapKey = this.getMapKey();
+    const map = this.currentMap;
     pathInstance.vertical.forEach(path => {
-      PathUtils.setupPathVer(mapKey, path.x, path.y1, path.y2, addPaths);
+      PathUtils.setupPathVer(map, path.x, path.y1, path.y2, addPaths);
     });
     pathInstance.horizontal.forEach(path => {
-      PathUtils.setupPathHor(mapKey, path.x1, path.x2, path.y, addPaths);
+      PathUtils.setupPathHor(map, path.x1, path.x2, path.y, addPaths);
     });
     pathInstance.diagonalDown.forEach(path => {
-      PathUtils.setupPathDiaDown(mapKey, path.x1, path.x2, path.y, addPaths);
+      PathUtils.setupPathDiaDown(map, path.x1, path.x2, path.y, addPaths);
     });
     pathInstance.diagonalUp.forEach(path => {
-      PathUtils.setupPathDiaUp(mapKey, path.x1, path.x2, path.y, addPaths);
+      PathUtils.setupPathDiaUp(map, path.x1, path.x2, path.y, addPaths);
     });
     pathInstance.single.forEach(path => {
       if (addPaths) {
-        PathUtils.setupPath(mapKey, path.x, path.y);
+        PathUtils.setupPath(map, path.x, path.y);
       } else {
-        PathUtils.removePath(mapKey, path.x, path.y);
+        PathUtils.removePath(map, path.x, path.y);
       }
     });
     pathInstance.remove.forEach(path => {
       if (addPaths) {
-        PathUtils.removePath(mapKey, path.x, path.y);
+        PathUtils.removePath(map, path.x, path.y);
       } else {
-        PathUtils.setupPath(mapKey, path.x, path.y);
+        PathUtils.setupPath(map, path.x, path.y);
       }
     });
   },

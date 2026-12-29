@@ -1,7 +1,7 @@
 import Props from './props.js';
 import { ObjectState, MapManager, EventManager, EVENTS } from './core/index.js';
 import BuildingDefinitions from '../data/definitions/building-definitions.js';
-import { MapDefinitions, LocationInstances } from '../data/index.js';
+import { LocationInstances } from '../data/index.js';
 
 const buidingsContainer = document.querySelector('.map .map-buildings');
 const highlightsContainer = document.querySelector('.map .map-highlights');
@@ -165,10 +165,7 @@ export default {
 
   showTargetLocation: function (target) {
     const targetLocations = LocationInstances[MapManager.currentMapKey];
-    if (
-      targetLocations[target] &&
-      !MapDefinitions[MapManager.currentMapKey].shownLocations.includes(target)
-    ) {
+    if (targetLocations[target] && !MapManager.currentMap.shownLocations.includes(target)) {
       const x = targetLocations[target].coords[0];
       const y = targetLocations[target].coords[1];
       const locationLeft = Math.round(x * 44.4 + 12);
@@ -177,7 +174,7 @@ export default {
         'beforeend',
         `<span class='location ${targetLocations[target].specialLoot ? 'special-loot' : ''}' style='top: ${locationTop}px; left: ${locationLeft}px;'>${target}</span>`
       );
-      MapDefinitions[MapManager.currentMapKey].shownLocations.push(target);
+      MapManager.currentMap.shownLocations.push(target);
     }
   },
 
@@ -186,7 +183,7 @@ export default {
     const uncoverY = Math.floor(y / 4);
     if (mapFog2dCtx && uncoverMatrix[uncoverX][uncoverY] === undefined) {
       uncoverMatrix[uncoverX][uncoverY] = true;
-      MapDefinitions[MapManager.currentMapKey].uncoveredCoords.push([uncoverX * 4, uncoverY * 4]);
+      MapManager.currentMap.uncoveredCoords.push([uncoverX * 4, uncoverY * 4]);
       if (canvasPrimed) {
         this.addNewMask(uncoverX, uncoverY);
       } else {

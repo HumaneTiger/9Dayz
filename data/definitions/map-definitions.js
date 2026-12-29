@@ -24,7 +24,7 @@ const mapSize = { width: 49, height: 45 };
 
 /**
  * @typedef {Object} GameMap
- * @property {Object} mapSize - The dimensions of the map (width and height)
+ * @property {{ width: number, height: number }} mapSize - The dimensions of the map (width and height)
  * @property {PathGrid} paths - 2D array where each [x][y] is a Coordinate (boolean) representing if a path exists
  * @property {MapPosition} mapPosition - The current position of the map with reference points and actual x, y coordinates
  * @property {MapCoordinate} playerStartPosition - Initial player position on this map

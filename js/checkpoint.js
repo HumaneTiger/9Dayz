@@ -7,7 +7,6 @@ import Ui from './ui.js';
 import Map from './map.js';
 import AlmanacManager from './core/almanac-manager.js';
 import { CompanionManager, MapManager, ShipManager } from './core/index.js';
-import { MapDefinitions } from '../data/index.js';
 
 export default {
   /**
@@ -72,9 +71,9 @@ export default {
 
       // ===== MAP =====
       // Uncovered fog-of-war coordinates for the active map
-      map: MapDefinitions[MapManager.currentMapKey].uncoveredCoords.slice(),
+      map: MapManager.currentMap.uncoveredCoords.slice(),
       // Target location names revealed on the map (shown via signposts)
-      shownLocations: MapDefinitions[MapManager.currentMapKey].shownLocations.slice(),
+      shownLocations: MapManager.currentMap.shownLocations.slice(),
 
       // ===== SHIP =====
       shipTime: ShipManager.getShipProps().time,

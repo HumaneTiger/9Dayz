@@ -12,13 +12,18 @@ export default {
    */
   setupMap: function (mapKey) {
     MapManager.setCurrentMap(mapKey);
-    const playerStartPosition = MapManager.currentMap.playerStartPosition;
-    Player.setPlayerPosition(playerStartPosition.x, playerStartPosition.y);
     Map.setMapImages(mapKey);
-    MapManager.setupMapPaths();
-    MapManager.setupAllBuildings();
-    MapManager.setupAllZeds();
-    MapManager.setupAllNpc();
+
+    if (!MapManager.isCurrentMapInitialized()) {
+      const playerStartPosition = MapManager.currentMap.playerStartPosition;
+      Player.setPlayerPosition(playerStartPosition.x, playerStartPosition.y);
+      MapManager.setupMapPaths();
+      MapManager.setupAllBuildings();
+      MapManager.setupAllZeds();
+      MapManager.setupAllNpc();
+      MapManager.markCurrentMapInitialized();
+    }
+
     Map.updateMapPosition();
   },
 };

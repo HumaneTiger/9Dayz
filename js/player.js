@@ -12,7 +12,6 @@ import Map from './map.js';
 import Ui from './ui.js';
 import Viewport from './viewport.js';
 
-const allPaths = MapManager.getAllPaths();
 const playerPosition = GameState.getGameProp('playerPosition');
 
 let player = document.getElementById('player');
@@ -114,6 +113,7 @@ export default {
   },
 
   handleKeydown: function (ev) {
+    const allPaths = MapManager.getAllPaths();
     const posXBefore = playerPosition.x,
       posYBefore = playerPosition.y;
 
