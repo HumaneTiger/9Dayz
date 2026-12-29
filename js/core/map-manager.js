@@ -133,18 +133,24 @@ export default {
   },
 
   setupShip: function () {
-    this.setupPaths(ShipInstances[this.currentMapKey].departure.paths);
+    const departure = ShipInstances[this.currentMapKey].departure;
+    if (departure) {
+      this.setupPaths(departure.paths);
+    }
   },
 
   removeShip: function () {
-    this.applyPaths(ShipInstances[this.currentMapKey].departure.paths, false);
+    const departure = ShipInstances[this.currentMapKey].departure;
+    if (departure) {
+      this.applyPaths(departure.paths, false);
+    }
   },
 
   /**
-   * @returns {ShipOverlayPosition} - the ship overlay position for the current map
+   * @returns {ShipOverlayPosition|null} - the ship overlay position, if the current map has a departing ship
    */
   getShipOverlayPosition: function () {
-    return ShipInstances[this.currentMapKey].departure.overlay;
+    return ShipInstances[this.currentMapKey].departure?.overlay ?? null;
   },
 
   /**

@@ -40,6 +40,7 @@ export default {
     if (!playerContainer || !shipOverlay) return;
     MapManager.setupShip();
     const overlayPosition = MapManager.getShipOverlayPosition();
+    if (!overlayPosition) return;
     shipOverlay.style.left = `${overlayPosition.left}px`;
     shipOverlay.style.top = `${overlayPosition.top}px`;
     const playerPosition = GameState.getGameProp('playerPosition');

@@ -77,6 +77,7 @@ export default {
     EventManager.emit(EVENTS.INVENTORY_CHANGED, {
       oldTotal: inventoryBatch.oldTotal,
       newTotal: newTotal,
+      playFeedbackSound: false,
     });
   },
 

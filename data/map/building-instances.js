@@ -182,4 +182,9 @@ export default {
     { x: 28, y: 8, buildings: ['small-tree'] },
     { x: 28, y: 6, buildings: ['small-tree', 'big-tree'] },
   ],
+  tutorial: [
+    { x: 8, y: 9, buildings: ['small-tree'] },
+    { x: 11, y: 9, buildings: ['big-tree'] },
+    { x: 12, y: 11, buildings: ['small-tree'] },
+  ],
 };

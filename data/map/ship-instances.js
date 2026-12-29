@@ -18,8 +18,8 @@
 
 /**
  * @typedef {Object} ShipPathInstance
- * @property {ShipStateInstance|null} arrival - Optional paths and overlay position for an arriving ship
- * @property {ShipStateInstance} departure - Paths and overlay position for the departing ship
+ * @property {ShipStateInstance|null} arrival - Paths and overlay position for an arriving ship, if present
+ * @property {ShipStateInstance|null} departure - Paths and overlay position for a departing ship, if present
  * @export
  */
 
@@ -44,5 +44,9 @@ export default {
         remove: [{ x: 29, y: 8 }],
       },
     },
+  },
+  tutorial: {
+    arrival: null,
+    departure: null,
   },
 };

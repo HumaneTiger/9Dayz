@@ -25,8 +25,8 @@ export default {
     this.checkCraftingPrerequisits();
 
     // EVENT: React to inventory changes
-    EventManager.on(EVENTS.INVENTORY_CHANGED, () => {
-      this.checkCraftingPrerequisits();
+    EventManager.on(EVENTS.INVENTORY_CHANGED, data => {
+      this.checkCraftingPrerequisits(data?.playFeedbackSound ?? true);
     });
     EventManager.on(EVENTS.WEAPON_CHANGED, () => {
       this.checkCraftingPrerequisits();
@@ -139,7 +139,7 @@ export default {
     }
   },
 
-  checkCraftingPrerequisits: function () {
+  checkCraftingPrerequisits: function (playFeedbackSound = true) {
     for (const recipe in craftingRecipes) {
       const itemRecipe = craftingRecipes[recipe];
 
@@ -253,11 +253,14 @@ export default {
     ) {
       craftingOptions.total = craftingOptionsTotal;
       craftingOptions.totalShip = craftingOptionsTotalShip;
-      this.craftingChangeFeedback(craftingOptionsTotal > craftingOptionsTotalPrev);
+      this.craftingChangeFeedback(
+        craftingOptionsTotal > craftingOptionsTotalPrev,
+        playFeedbackSound
+      );
     }
   },
 
-  craftingChangeFeedback: async function (up = false) {
+  craftingChangeFeedback: async function (up = false, playFeedbackSound = true) {
     if (GameState.getGameProp('onBoard')) {
       document.getElementById('crafting-total').textContent =
         craftingOptions.total - craftingOptions.totalShip + `+${craftingOptions.totalShip}`;
@@ -266,7 +269,7 @@ export default {
         craftingOptions.total - craftingOptions.totalShip;
     }
     if (up) {
-      Audio.sfx('crafting-up');
+      if (playFeedbackSound) Audio.sfx('crafting-up');
     }
     document.querySelector('#actions .craft').classList.add('transfer');
     await TimingUtils.waitForTransition(document.querySelector('#actions .craft'));

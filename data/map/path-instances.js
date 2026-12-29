@@ -84,4 +84,12 @@ export default {
       { x: 18, y: 12 },
     ],
   },
+  tutorial: {
+    vertical: [],
+    horizontal: [{ x1: 8, x2: 12, y: 10 }],
+    diagonalDown: [],
+    diagonalUp: [],
+    single: [],
+    remove: [],
+  },
 };
