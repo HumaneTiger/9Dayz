@@ -73,6 +73,7 @@ export default {
     const newTotal = inventory.itemNumbers;
 
     // EVENT: Notify that inventory changed
+    // todo: here we might be able preventing playing the "craft up" sound
     EventManager.emit(EVENTS.INVENTORY_CHANGED, {
       oldTotal: inventoryBatch.oldTotal,
       newTotal: newTotal,
