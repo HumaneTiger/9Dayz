@@ -9,7 +9,9 @@ export default async function reading(cardId) {
   await TimingUtils.wait(1800);
   const targetLocationName = Props.getObject(cardId).name;
   Audio.sfx('note');
-  if (targetLocationName === 'signpost-1') {
+  if (targetLocationName === 'signpost-tutorial') {
+    Map.showTargetLocation("Otter's Rest");
+  } else if (targetLocationName === 'signpost-1') {
     Map.showTargetLocation('Lakeside Camp Resort');
     Map.showTargetLocation('Rocksprings');
   } else if (targetLocationName === 'signpost-2') {

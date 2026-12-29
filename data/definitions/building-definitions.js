@@ -30,6 +30,7 @@ export default {
     tree: ['small-tree', 'big-tree'],
     church: ['church'],
     signpost: [
+      'signpost-tutorial',
       'signpost-1',
       'signpost-2',
       'signpost-3',
@@ -133,6 +134,7 @@ export default {
         'cloth',
       ],
     },
+    'signpost-tutorial': { locked: 0, spawn: 0, items: [] },
     'signpost-1': { locked: 0, spawn: 0, items: [] },
     'signpost-2': { locked: 0, spawn: 0, items: [] },
     'signpost-3': { locked: 0, spawn: 0, items: [] },

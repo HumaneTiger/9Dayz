@@ -64,4 +64,27 @@ export default {
     /** @type {string[]} */
     shownLocations: [],
   },
+  tutorial: {
+    mapSize: mapSize,
+    /** @type {PathGrid} - create 2D array with map size for paths */
+    paths: Array.from({ length: mapSize.width }, () => new Array(mapSize.height)),
+    mapPosition: {
+      refX: 12,
+      refY: 33,
+      x: 0,
+      y: -311,
+    },
+    playerStartPosition: {
+      x: 20,
+      y: 38,
+    },
+    shipHotSpot: {
+      x: 31,
+      y: 8,
+    },
+    /** @type {number[][]} */
+    uncoveredCoords: [],
+    /** @type {string[]} */
+    shownLocations: [],
+  },
 };

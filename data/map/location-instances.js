@@ -40,5 +40,9 @@ export default {
       specialLoot: true,
     },
   },
-  tutorial: {},
+  tutorial: {
+    "Otter's Rest": {
+      coords: [23, 38],
+    },
+  },
 };

@@ -85,8 +85,11 @@ export default {
     ],
   },
   tutorial: {
-    vertical: [],
-    horizontal: [{ x1: 8, x2: 12, y: 10 }],
+    vertical: [{ x: 23, y1: 33, y2: 42 }],
+    horizontal: [
+      { x1: 20, x2: 23, y: 38 },
+      { x1: 24, x2: 26, y: 37 },
+    ],
     diagonalDown: [],
     diagonalUp: [],
     single: [],
