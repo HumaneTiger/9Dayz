@@ -50,7 +50,7 @@ export default {
     },
     '23-31': {
       title: 'And So It Begins',
-      text: 'Beyond these barricades, the world has become a dangerous place. You have to survive and reach the ship in the North within 9 days!',
+      text: "Beyond these barricades, the world has become a dangerous place. You have to survive and reach the Captain's ship in the North within 9 days.",
     },
     '23-33-a': {
       title: 'Zombie 101',
@@ -68,7 +68,7 @@ export default {
     },
     '23-41-b': {
       title: 'Locked',
-      text: 'The content of the crate should help you crafting a fishing rod and campfire, but it is locked. An axe is needed to break it.<br><img src="./img/card/status-locked.png">',
+      text: 'The content of the shed should help you craft a fishing rod and campfire. An axe is needed to break the locked door. Or maybe you find the key?<br><img src="./img/card/status-locked.png">',
       highlightObjects: 'container',
     },
     '10-44': {
@@ -147,7 +147,6 @@ export default {
       title: 'Check the Beach',
       text: "The letter is from this morning... Maybe the Captain hasn't left yet and the ship is still at the beach?",
     },
-    /* todo */
     'first-inventory': {
       title: 'Almanac',
       text: 'The Almanac provides details about all items.<br><img src="./img/almanac/almanac.png"><br>Just right-click item slots and crafting buttons.',

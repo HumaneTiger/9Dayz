@@ -163,13 +163,13 @@ export default {
     map.style.transform = `translate3d(${mapPosition.x}px, ${mapPosition.y}px, 0)`;
   },
 
-  showTargetLocation: function (target) {
+  showTargetLocation: function (target, offset = { top: 3, left: 12 }) {
     const targetLocations = LocationInstances[MapManager.currentMapKey];
     if (targetLocations[target] && !MapManager.currentMap.shownLocations.includes(target)) {
       const x = targetLocations[target].coords[0];
       const y = targetLocations[target].coords[1];
-      const locationLeft = Math.round(x * 44.4 + 12);
-      const locationTop = Math.round(y * 44.4 + 3);
+      const locationLeft = Math.round(x * 44.4 + offset.left);
+      const locationTop = Math.round(y * 44.4 + offset.top);
       mapCover.insertAdjacentHTML(
         'beforeend',
         `<span class='location ${targetLocations[target].specialLoot ? 'special-loot' : ''}' style='top: ${locationTop}px; left: ${locationLeft}px;'>${target}</span>`

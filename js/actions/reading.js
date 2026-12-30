@@ -10,7 +10,7 @@ export default async function reading(cardId) {
   const targetLocationName = Props.getObject(cardId).name;
   Audio.sfx('note');
   if (targetLocationName === 'signpost-tutorial') {
-    Map.showTargetLocation("Captain's House");
+    Map.showTargetLocation("Captain's House", { top: 6, left: -10 });
     Map.showTargetLocation('Crabs Bay');
   } else if (targetLocationName === 'signpost-1') {
     Map.showTargetLocation('Lakeside Camp Resort');
