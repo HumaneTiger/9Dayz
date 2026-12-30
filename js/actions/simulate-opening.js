@@ -5,7 +5,7 @@ import ActionsUtils from '../utils/actions-utils.js';
 import ActionsOrchestration from '../actions-orchestration.js';
 
 export default function simulateOpening(cardId, time, energy) {
-  Audio.sfx('unlock', 0, 0.9);
+  Audio.sfx('unlock', 0, 1);
 
   ActionsOrchestration.fastForward(
     function (cardId, energy) {

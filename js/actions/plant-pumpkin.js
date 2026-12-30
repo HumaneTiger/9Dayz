@@ -23,7 +23,7 @@ export default async function plantingPumpkin(cardId, time, energy) {
       if (!plantPotObject || !plantPotObject.x || !plantPotObject.y) return;
 
       plantPotObject.removed = true;
-      ObjectFactory.setupBuilding(plantPotObject.x, plantPotObject.y, ['pumpkin-plant'], false);
+      ObjectFactory.setupBuilding(plantPotObject.x, plantPotObject.y, ['pumpkin-plant']);
       InventoryManager.addItemToInventory('pumpkin', -1);
       InventoryManager.addItemToInventory('shovel', -1);
       InventoryManager.addItemToInventory('straw-wheet', -1);

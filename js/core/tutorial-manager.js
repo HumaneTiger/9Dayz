@@ -28,33 +28,35 @@ export default {
 
   /** Tutorial-specific map setup
    * Setting up buildings with specific loot
-   * no infested state is hard wired in ObjectFactory.setupBuilding() for tutorial mode
-   * no locked state is hard wired in ObjectFactory.setupBuilding() for tutorial mode
-   * the additional basement for the farm-house prevents random corpses from spawning
+   * Tutorial-specific building state is configured explicitly via building options.
    * @returns {void}
    */
   setupTutorialMap: function () {
-    ObjectFactory.setupBuilding(
-      19,
-      38,
-      ['log-cabine'],
-      false,
-      LootUtils.forceLootItemList(['drink-1', 'snack-1', 'axe'])
-    );
-    ObjectFactory.setupBuilding(
-      27,
-      37,
-      ['farm-house'],
-      false,
-      LootUtils.forceLootItemList(['captains-letter'])
-    );
-    ObjectFactory.setupBuilding(
-      22,
-      41,
-      ['crate'],
-      false,
-      LootUtils.forceLootItemList(['bone-hook', 'rope', 'straw-wheet'], 2)
-    );
+    ObjectFactory.setupBuilding(19, 38, ['log-cabine'], {
+      locked: false,
+      infested: false,
+      additionalGameObjects: [],
+      items: LootUtils.forceLootItemList(['drink-1', 'snack-1', 'axe']),
+    });
+    ObjectFactory.setupBuilding(27, 37, ['farm-house'], {
+      locked: false,
+      infested: false,
+      additionalGameObjects: [],
+      items: LootUtils.forceLootItemList(['captains-letter']),
+    });
+    ObjectFactory.setupBuilding(26, 37, ['car-1'], {
+      locked: false,
+    });
+    ObjectFactory.setupBuilding(22, 41, ['tool-shed'], {
+      locked: true,
+      infested: false,
+      hasKey: true,
+      additionalGameObjects: [],
+      items: LootUtils.forceLootItemList(['bone-hook', 'rope', 'straw-wheet'], 2),
+    });
+    ObjectFactory.setupBuilding(24, 40, ['small-tree'], {
+      items: LootUtils.forceLootItemList(['stone']),
+    });
     ObjectFactory.setZedAt(23, 33, 1, 4, 8); // normal zed for tutorial
   },
 

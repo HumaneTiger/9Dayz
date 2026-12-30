@@ -5,7 +5,7 @@ import Battle from '../battle.js';
 import TimingUtils from '../utils/timing-utils.js';
 import ActionsUtils from '../utils/actions-utils.js';
 import ActionsOrchestration from '../actions-orchestration.js';
-import { CharacterManager } from '../core/index.js';
+import { CharacterManager, ObjectFactory } from '../core/index.js';
 
 export default async function simulateGathering(cardId, time, energy) {
   const object = Props.getObject(cardId);
@@ -37,14 +37,11 @@ export default async function simulateGathering(cardId, time, energy) {
     if (object.additionalGameObjects && object.additionalGameObjects.length > 0) {
       object.additionalGameObjects.forEach(addGameObject => {
         if (addGameObject.group === 'building') {
-          Props.setupBuilding(
+          ObjectFactory.setupBuilding(
             addGameObject.x,
             addGameObject.y,
             new Array(addGameObject.name),
-            addGameObject.forceInfested,
-            addGameObject.forceLootItemList,
-            addGameObject.forceCreaturesList,
-            addGameObject.forceAdditionalGameObjects
+            addGameObject.buildingOptions
           );
         } else if (addGameObject.group === 'animal') {
           Props.spawnAnimal(addGameObject);

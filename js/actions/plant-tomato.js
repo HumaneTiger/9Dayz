@@ -23,7 +23,7 @@ export default async function plantingTomato(cardId, time, energy) {
       if (!plantPotObject || !plantPotObject.x || !plantPotObject.y) return;
 
       plantPotObject.removed = true;
-      ObjectFactory.setupBuilding(plantPotObject.x, plantPotObject.y, ['tomato-plant'], false);
+      ObjectFactory.setupBuilding(plantPotObject.x, plantPotObject.y, ['tomato-plant']);
       InventoryManager.addItemToInventory('tomato', -1);
       InventoryManager.addItemToInventory('shovel', -1);
       InventoryManager.addItemToInventory('branch', -1);

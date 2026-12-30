@@ -16,7 +16,7 @@ export default async function installingFaucet(cardId) {
   if (!waterBarrelObject || !waterBarrelObject.x || !waterBarrelObject.y) return;
 
   waterBarrelObject.removed = true;
-  ObjectFactory.setupBuilding(waterBarrelObject.x, waterBarrelObject.y, ['rain-collector'], false);
+  ObjectFactory.setupBuilding(waterBarrelObject.x, waterBarrelObject.y, ['rain-collector']);
   InventoryManager.addItemToInventory('faucet', -1);
   AlmanacManager.makeContentKnown('rain-collector');
   Cards.renderCardDeck();

@@ -68,13 +68,13 @@ export default {
     if (object.locked && object.hasKey) {
       object.hasKey = false;
       if (object.type === 'car') {
-        Props.setupBuilding(
+        ObjectFactory.setupBuilding(
           Player.getPlayerPosition().x,
           Player.getPlayerPosition().y,
           new Array('car-keys')
         );
       } else {
-        Props.setupBuilding(
+        ObjectFactory.setupBuilding(
           Player.getPlayerPosition().x,
           Player.getPlayerPosition().y,
           new Array('key')

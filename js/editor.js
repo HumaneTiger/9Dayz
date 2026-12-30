@@ -98,11 +98,11 @@ export default {
                 Props.addItemToInventory('energy-pills', 1);
                 Props.endInventoryBatch();
               } else if (selectedObject === 'beehive') {
-                Props.setupBuilding(squareX, squareY, ['beehive'], true); // infested
+                ObjectFactory.setupBuilding(squareX, squareY, ['beehive'], { infested: true });
               } else if (selectedObject === 'doggy') {
                 Props.spawnCompanionAt(squareX, squareY, 'doggy');
               } else {
-                Props.setupBuilding(squareX, squareY, new Array(selectedObject));
+                ObjectFactory.setupBuilding(squareX, squareY, new Array(selectedObject));
               }
               Player.updatePlayer();
               squareFreeze = true;

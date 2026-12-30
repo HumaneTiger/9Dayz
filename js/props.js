@@ -164,26 +164,6 @@ export default {
     return ObjectFactory.createBuildingLootItemList(buildingName, forceLootItemList);
   },
 
-  setupBuilding: function (
-    x,
-    y,
-    buildingNamesArray,
-    forceInfested = false,
-    forceLootItemList = false,
-    forceCreaturesList = false,
-    forceAdditionalGameObjects = false
-  ) {
-    ObjectFactory.setupBuilding(
-      x,
-      y,
-      buildingNamesArray,
-      forceInfested,
-      forceLootItemList,
-      forceCreaturesList,
-      forceAdditionalGameObjects
-    );
-  },
-
   setZedAt: function (x, y, amount, forceAttack = false, forceDefense = false) {
     ObjectFactory.setZedAt(x, y, amount, forceAttack, forceDefense);
   },

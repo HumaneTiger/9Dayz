@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * @import { GameObject, CreatureObject, AdditionalGameObject, CreatureType, LootItem, ObjectIdList, ObjectType } from './object-state.js'
+ * @import { GameObject, CreatureObject, AdditionalGameObject, BuildingOptions, CreatureType, LootItem, ObjectIdList, ObjectType } from './object-state.js'
  * @import { BuildingProp } from '../../data/definitions/building-definitions.js'
  * @import { WeaponStats } from './game-state.js'
  * @import { CompanionDefinition } from '../../data/definitions/companion-definitions.js'
@@ -87,8 +87,10 @@ export default {
         y: y,
         name: 'human-corpse-1',
         group: 'building',
-        forceInfested: false,
-        forceLootItemList: this.createBuildingLootItemList('human-corpse-1'),
+        buildingOptions: {
+          infested: false,
+          items: this.createBuildingLootItemList('human-corpse-1'),
+        },
       });
     }
 
@@ -98,9 +100,11 @@ export default {
         y: y,
         name: 'basement',
         group: 'building',
-        forceInfested: true,
-        forceLootItemList: this.createBuildingLootItemList('basement'),
-        forceCreaturesList: this.createCreaturesList('rat', x, y),
+        buildingOptions: {
+          infested: true,
+          items: this.createBuildingLootItemList('basement'),
+          enemies: this.createCreaturesList('rat', x, y),
+        },
       });
     }
 
@@ -111,18 +115,22 @@ export default {
         y: y,
         name: 'basement',
         group: 'building',
-        forceInfested: true,
-        forceCreaturesList: this.createCreaturesList('rat', x, y),
-        forceAdditionalGameObjects: [
-          {
-            x: x,
-            y: y,
-            name: 'crate',
-            group: 'building',
-            forceInfested: false,
-            forceLootItemList: this.createBuildingLootItemList('crate'),
-          },
-        ],
+        buildingOptions: {
+          infested: true,
+          enemies: this.createCreaturesList('rat', x, y),
+          additionalGameObjects: [
+            {
+              x: x,
+              y: y,
+              name: 'crate',
+              group: 'building',
+              buildingOptions: {
+                infested: false,
+                items: this.createBuildingLootItemList('crate'),
+              },
+            },
+          ],
+        },
       });
     }
 
@@ -190,21 +198,10 @@ export default {
    * @param {number} x
    * @param {number} y
    * @param {string[]} buildingNamesArray
-   * @param {boolean} [forceInfested=false]
-   * @param {boolean|LootItem[]} [forceLootItemList=false]
-   * @param {boolean|CreatureObject[]} [forceCreaturesList=false]
-   * @param {boolean|Array<AdditionalGameObject>} [forceAdditionalGameObjects=false]
+   * @param {BuildingOptions} [overrides={}]
    * @returns {number[]}
    */
-  setupBuilding: function (
-    x,
-    y,
-    buildingNamesArray,
-    forceInfested = false,
-    forceLootItemList = false,
-    forceCreaturesList = false,
-    forceAdditionalGameObjects = false
-  ) {
+  setupBuilding: function (x, y, buildingNamesArray, overrides = {}) {
     /** @type {number[]} */
     const ids = [];
     buildingNamesArray.forEach(buildingName => {
@@ -217,48 +214,35 @@ export default {
       // Type is now guaranteed to be ObjectType after the guard
       const buildingType = /** @type {ObjectType} */ (type);
       // Generate loot upfront
-      const lootItemList = this.createBuildingLootItemList(buildingName, forceLootItemList);
+      const lootItemList = overrides.items ?? this.createBuildingLootItemList(buildingName);
 
       /* buildings define a "locked" property which can be a number (probability out of 10), or 11 for always locked */
-      /* except for tutorial mode, where we want to force buildings not to be locked except if explicitly set */
-      const locked =
-        props.locked === 11 ||
-        (!GameState.getGameProp('tutorial') && Math.random() * props.locked > 1);
+      const defaultLocked = props.locked === 11 || Math.random() * props.locked > 1;
+      const locked = overrides.locked ?? defaultLocked;
 
       // Pre-generate random key if the building is locked
-      let hasKey = false;
-      if (locked) {
-        if (Math.random() >= 0.5) hasKey = true; // 50% chance to have key
-      }
+      const hasKey = overrides.hasKey ?? (locked && Math.random() >= 0.5); // 50% chance to have key
 
       // Random infested state
-      const infested =
-        !GameState.getGameProp('tutorial') && buildingType === 'house' && Math.random() < 0.5
-          ? true
-          : false;
+      const defaultInfested = buildingType === 'house' && Math.random() < 0.5;
+      const infested = overrides.infested ?? defaultInfested;
 
       // Pre-generate creatures if the building is infested
       /** @type {CreatureObject[]} */
-      let creaturesList = [];
-      if (forceInfested || infested) {
+      let creaturesList = overrides.enemies ?? [];
+      if (infested && overrides.enemies === undefined) {
         if (buildingName === 'beehive') {
-          creaturesList = Array.isArray(forceCreaturesList)
-            ? forceCreaturesList
-            : this.createCreaturesList('bee', x, y);
+          creaturesList = this.createCreaturesList('bee', x, y);
         } else {
-          creaturesList = Array.isArray(forceCreaturesList)
-            ? forceCreaturesList
-            : this.createCreaturesList('rat', x, y);
+          creaturesList = this.createCreaturesList('rat', x, y);
         }
       }
 
       // for certain buildings, add additional buildings which spawn when the building is searched
       /** @type {Array<AdditionalGameObject>} */
-      const additionalGameObjects = GameState.getGameProp('tutorial')
-        ? []
-        : Array.isArray(forceAdditionalGameObjects)
-          ? forceAdditionalGameObjects
-          : this.createAdditionalGameObjects(buildingType, buildingName, x, y);
+      const additionalGameObjects =
+        overrides.additionalGameObjects ??
+        this.createAdditionalGameObjects(buildingType, buildingName, x, y);
 
       // Assign a stable object ID
       const currentObjectsIdCounter = ObjectState.addObjectIdAt(x, y);
@@ -276,23 +260,26 @@ export default {
             : buildingName.replace('-1', '').replace('-2', '').replace('-', ' '),
           type: buildingType,
           group: 'building',
-          actions: ActionsManager.getActionsForBuildingType(
-            buildingName,
-            buildingType,
-            locked,
-            forceInfested || infested,
-            GameState.getGameProp('character')
-          ),
+          actions:
+            overrides.actions ??
+            ActionsManager.getActionsForBuildingType(
+              buildingName,
+              buildingType,
+              locked,
+              infested,
+              GameState.getGameProp('character')
+            ),
           items: lootItemList,
           locked: locked,
           hasKey: hasKey,
-          infested: forceInfested || infested,
+          infested: infested,
           enemies: creaturesList,
           preview: props.preview,
           ready: props.ready,
           stationary: props.stationary,
           onBoardOnly: props.onBoardOnly,
           additionalGameObjects: additionalGameObjects,
+          ...overrides,
         })
       );
     });

@@ -50,10 +50,7 @@
  * @property {number} y
  * @property {string} name
  * @property {ObjectGroup} group
- * @property {boolean} [forceInfested]
- * @property {LootItemList} [forceLootItemList]
- * @property {Array<CreatureObject>} [forceCreaturesList]
- * @property {Array<AdditionalGameObject>} [forceAdditionalGameObjects]
+ * @property {BuildingOptions} [buildingOptions]
  * @property {LootItemList} [items]
  * @property {boolean} [dead]
  * @export
@@ -97,6 +94,12 @@
  * @property {number} [y]
  * @property {boolean} [zednearby]
  * @property {string} [highlightObjects]
+ * @export
+ */
+
+/**
+ * Building object overrides. Position and building identity are controlled by setupBuilding arguments.
+ * @typedef {Partial<Omit<GameObject, 'x' | 'y' | 'name' | 'type' | 'group'>>} BuildingOptions
  * @export
  */
 

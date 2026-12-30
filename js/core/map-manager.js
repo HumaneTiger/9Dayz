@@ -54,7 +54,12 @@ export default {
     // Setup all regular buildings from imported JSON
     // todo: provide building instances for current map (dynamic map loading)
     BuildingInstances[this.currentMapKey].forEach(entry => {
-      ObjectFactory.setupBuilding(entry.x, entry.y, entry.buildings, entry.infested);
+      ObjectFactory.setupBuilding(
+        entry.x,
+        entry.y,
+        entry.buildings,
+        entry.infested === undefined ? {} : { infested: entry.infested }
+      );
     });
   },
 
