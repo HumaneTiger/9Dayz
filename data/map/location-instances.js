@@ -41,8 +41,11 @@ export default {
     },
   },
   tutorial: {
-    "Otter's Rest": {
-      coords: [23, 38],
+    "Captain's House": {
+      coords: [28, 37],
+    },
+    'Crabs Bay': {
+      coords: [23, 41],
     },
   },
 };

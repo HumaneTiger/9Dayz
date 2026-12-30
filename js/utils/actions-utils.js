@@ -46,6 +46,7 @@ export default {
     // adding a guaranteed tape to first searched car/house/train
     if (
       !Props.getGameProp('firstSearch') &&
+      !Props.getGameProp('tutorial') &&
       (object.type === 'car' || object.type === 'house' || object.type === 'train') &&
       cardRef.querySelector('ul.items')
     ) {

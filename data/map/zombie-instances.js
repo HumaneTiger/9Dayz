@@ -71,5 +71,5 @@ export default {
     { x: 15, y: 14, amount: 1 },
     { x: 15, y: 16, amount: 1 },
   ],
-  tutorial: [{ x: 23, y: 33, amount: 1 }],
+  tutorial: [],
 };

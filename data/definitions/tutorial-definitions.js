@@ -24,41 +24,60 @@
  * @export
  */
 
+/*
+todo:
+- end tutorial at the barricades (clear barricades with axe and remove it)
+*/
+
 export default {
   events: {
-    '18-44': {
-      title: 'Waking Up',
-      text: 'You wake up on the side of the road. Behind you a destroyed city and barricades. You have to reach the ship in the North!<br><img src="./img/icons/wasd.png">',
+    '20-38-a': {
+      title: 'Out Of Supplies',
+      text: 'When news about the infection hit the town, panic spread quickly. You bugged out immediately and came here to your safe house. After two weeks you are now running out of supplies.',
     },
-    '18-43': {
+    '20-38-b': {
+      title: 'First Steps',
+      text: 'Search your cabin. There should be some few tools and supplies left. Then check your <u>I</u>nventory and head towards the street.<br><img src="./img/icons/wasd.png">',
+    },
+    '22-38': {
       title: 'Gather',
       text: 'There are some trees growing here. You should look around them for useful things and pick everything up. Watch your stats - hunger and thirst are a constant threat in this broken world.',
       highlightObjects: 'tree',
     },
-    '13-41': {
-      title: 'Almanac',
-      text: 'The Almanac provides details about all items.<br><img src="./img/almanac/almanac.png"><br>Just right-click item slots and crafting buttons.',
+    '23-38': {
+      title: 'Your Neighbor',
+      text: "Opposite the street is your neighbor's house. He is an old Captain and you became friends over the years. You both barricaded the street when you arrived here. Go over to his house to check on him.",
     },
-    '18-40': {
-      title: 'Zombies!',
-      text: 'The road in front of you is blocked. Two unfortunates "survived" this accident, and now walk around as undead. They are really dangerous – better head on and deal with them later.',
-      highlightObjects: 'zombie',
+    '23-31': {
+      title: 'And So It Begins',
+      text: 'Beyond these barricades, the world has become a dangerous place. You have to survive and reach the ship in the North within 9 days!',
     },
-    '18-42-a': {
+    '23-33-a': {
       title: 'Zombie 101',
       text: 'Try to lure Zeds towards you. Attacking them will cause others in the area join the fight. When you walk right into them, they  will attack you first.',
       highlightObjects: 'zombie',
     },
-    '18-42-b': {
+    '23-33-b': {
       title: 'Be prepared',
       text: 'Any weapon is better than no weapon. Check your inventory. Sharp sticks, tools or stones are good – true weapons are better. Check item properties in the Almanac.',
       highlightObjects: 'weapon',
     },
+    '23-41-a': {
+      title: 'Too late',
+      text: 'No ship in sight. The Captain must have left already. Well, since you are here, might as well catch some fish and cook them.<br><img src="./img/tutorial/cooking.png" width="100%" height="auto">',
+    },
+    '23-41-b': {
+      title: 'Locked',
+      text: 'The content of the crate should help you crafting a fishing rod and campfire, but it is locked. An axe is needed to break it.<br><img src="./img/card/status-locked.png">',
+      highlightObjects: 'container',
+    },
     '10-44': {
       title: 'A companion!',
       text: '<img src="./img/animals/doggy-portrait.png"><br>A small dog is bravely facing one of these monsters! He looks like he could be a little down.',
+      showAlways: true,
       highlightObjects: 'animal',
     },
+    /* won't work in tutorial any more */
     '18-29': {
       title: 'The Horde!',
       text: 'You see a huge horde of Zombies slowly shambling across the street. At this speed it will take days before they are gone. You better turn around and search for an alternative route!',
@@ -77,11 +96,6 @@ export default {
       title: 'Infestation',
       text: 'The building is infested by giant rats! Scout the place before searching to avoid an immediate confrontation.<br><img src="./img/card/status-infested.png">',
       highlightObjects: 'house',
-    },
-    'locked-building': {
-      title: 'Locked',
-      text: 'The content of the crate should make your tutorial run easier, but it is locked. Equip the axe to break it.<br><img src="./img/card/status-locked.png">',
-      highlightObjects: 'container',
     },
     'locked-car': {
       title: 'Locked Car',
@@ -126,8 +140,17 @@ export default {
     },
     signpost: {
       title: 'Signpost',
-      text: 'Signposts point to the next towns. Reading them will also create a checkpoint which saves your progress (not in tutorial).<br><img src="./img/tutorial/signpost.png">',
+      text: 'Signposts point to the next places and towns. Reading them will also create a checkpoint which saves your progress (not in tutorial).<br><img src="./img/tutorial/signpost.png">',
       highlightObjects: 'signpost',
+    },
+    'check-the-beach': {
+      title: 'Check the Beach',
+      text: "The letter is from this morning... Maybe the Captain hasn't left yet and the ship is still at the beach?",
+    },
+    /* todo */
+    'first-inventory': {
+      title: 'Almanac',
+      text: 'The Almanac provides details about all items.<br><img src="./img/almanac/almanac.png"><br>Just right-click item slots and crafting buttons.',
     },
   },
 };

@@ -269,7 +269,7 @@ export default {
         craftingOptions.total - craftingOptions.totalShip;
     }
     if (up) {
-      if (playFeedbackSound) Audio.sfx('crafting-up');
+      if (playFeedbackSound) Audio.sfx('crafting-up', 0, 0.2);
     }
     document.querySelector('#actions .craft').classList.add('transfer');
     await TimingUtils.waitForTransition(document.querySelector('#actions .craft'));

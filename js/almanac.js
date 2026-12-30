@@ -309,27 +309,40 @@ export default {
           let battleText = `In Battles 
             <span class="keyword" data-item="${item}">${ItemUtils.extractItemName(item)}</span>
             deals
-            <span class="keyword" data-content="battle">${itemProps.damage || itemProps.attack} Damage</span>
+            <span class="keyword" data-content="battle">${itemProps.damage ?? itemProps.attack} Damage</span>
             and offers
-            <span class="keyword" data-content="battle">${itemProps.protection || itemProps.defense} Protection</span>.`;
+            <span class="keyword" data-content="battle">${itemProps.protection ?? itemProps.defense} Protection</span>.`;
           battlesParagraph.innerHTML = battleText;
           battlesParagraph.classList.remove('is--hidden');
         }
       }
       // check if cooking recipe
+      const cookingTexts = [];
       for (const recipe in cookingRecipes) {
+        const ingredients = cookingRecipes[recipe].slice(0, 2);
         if (
           recipe === item ||
-          cookingRecipes[recipe][0] === item ||
-          cookingRecipes[recipe][1] === item
+          ingredients.some(
+            ingredient =>
+              ingredient === item ||
+              RecipeDefinitions.ingredientVariants[ingredient]?.includes(item)
+          )
         ) {
-          let cookingText =
+          const ingredientText = ingredient => {
+            if (RecipeDefinitions.ingredientVariants[ingredient]) {
+              return ItemUtils.extractItemName(ingredient);
+            }
+            return `<span class="keyword" data-item="${ingredient}">${ItemUtils.extractItemName(ingredient)}</span>`;
+          };
+          cookingTexts.push(
             `<span class="keyword" data-item="${recipe}">${ItemUtils.extractItemName(recipe)}</span> can be ${cookingRecipes[recipe][3]}ed over <span class="keyword" data-content="fireplace">fire</span> with ` +
-            `<span class="keyword" data-item="${cookingRecipes[recipe][0]}">${ItemUtils.extractItemName(cookingRecipes[recipe][0])}</span> and ` +
-            `<span class="keyword" data-item="${cookingRecipes[recipe][1]}">${ItemUtils.extractItemName(cookingRecipes[recipe][1])}</span>.`;
-          cookingParagraph.innerHTML = cookingText;
-          cookingParagraph.classList.remove('is--hidden');
+              `${ingredientText(ingredients[0])} and ${ingredientText(ingredients[1])}.`
+          );
         }
+      }
+      if (cookingTexts.length) {
+        cookingParagraph.innerHTML = cookingTexts.join(' ');
+        cookingParagraph.classList.remove('is--hidden');
       }
       // check if crafting recipe
       for (const recipe in craftingRecipes) {

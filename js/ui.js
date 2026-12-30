@@ -3,7 +3,15 @@ import Audio from './audio.js';
 import Companion from './companion.js';
 import Almanac from './almanac.js';
 import Items from './items.js';
-import { EventManager, EVENTS, PlayerManager, ShipManager, GameState } from './core/index.js';
+import Cards from './cards.js';
+import {
+  EventManager,
+  EVENTS,
+  PlayerManager,
+  ShipManager,
+  GameState,
+  TutorialManager,
+} from './core/index.js';
 import TimingUtils from './utils/timing-utils.js';
 
 const mapHigh = document.querySelector('.map-high img');
@@ -45,6 +53,10 @@ export default {
 
     EventManager.on(EVENTS.SHIP_PROP_CHANGED, ({ prop, newValue }) => {
       this.updateShipPropUI({ prop, newValue });
+    });
+
+    EventManager.on(EVENTS.TUTORIAL_OPEN_CAPTAINS_LETTER, () => {
+      this.switchToLetterTutorialScreen();
     });
   },
 
@@ -143,6 +155,7 @@ export default {
     const target = ev.target;
     const clickAction = target.closest('#actions');
     const mapClick = target.closest('#maximap');
+    const tutorialCardClick = target.closest('.card-tutorial');
     const leftMouseButton = ev.button === 0 || !ev.button; // 2nd part also takes keyboard shortcuts into account
 
     if (clickAction && leftMouseButton && !Props.getGameProp('battle')) {
@@ -210,9 +223,8 @@ export default {
       this.handleMapClick();
     }
 
-    if (target && target.classList.contains('card-tutorial-confirm')) {
-      Audio.sfx('shuffle-paper');
-      document.getElementById('tutorial-beginning').classList.add('is--hidden');
+    if (tutorialCardClick) {
+      this.closeLetterTutorialScreen();
     }
   },
 
@@ -227,6 +239,13 @@ export default {
 
   openInventory: function () {
     inventoryContainer.classList.add('active');
+    if (Props.getGameProp('tutorial') && !Props.getGameProp('firstInventoryOpen')) {
+      Props.setGameProp('firstInventoryOpen', true);
+      const { x, y } = GameState.getGameProp('playerPosition');
+      const eventObjectId = TutorialManager.setupSpecialEvent('first-inventory', x, y);
+      Cards.addSingleSpecialEventCard(eventObjectId);
+      Cards.renderCardDeck();
+    }
     this.closeCrafting();
   },
 
@@ -298,7 +317,7 @@ export default {
     await TimingUtils.wait(300);
     startScreen.querySelector('.screen__1').classList.add('is--hidden');
     startScreen.querySelector('.screen__2').classList.add('is--hidden');
-    startScreen.querySelector('.screen__3').classList.add('is--hidden');
+    startScreen.querySelector('.screen__letter_tutorial').classList.add('is--hidden');
     startScreen.querySelector('.screen__dead').classList.add('is--hidden');
     startScreen.querySelector('.screen__win').classList.add('is--hidden');
     startScreen.querySelector('.screen__quit').classList.remove('is--hidden');
@@ -339,6 +358,33 @@ export default {
       this.showUI();
       return;
     }
+  },
+
+  switchToLetterTutorialScreen: async function () {
+    this.hideUI();
+    let startScreen = document.getElementById('startscreen');
+    startScreen.classList.remove('is--hidden');
+    startScreen.style.opacity = 0;
+    await TimingUtils.wait(300);
+    Audio.sfx('shuffle-paper');
+    startScreen.querySelector('.screen__2')?.classList.add('is--hidden');
+    startScreen.querySelector('.screen__2a')?.classList.add('is--hidden');
+    startScreen.querySelector('.screen__update')?.classList.add('is--hidden');
+    startScreen.querySelector('.screen__letter_tutorial')?.classList.remove('is--hidden');
+    startScreen.style.opacity = 1;
+  },
+
+  closeLetterTutorialScreen: async function () {
+    let startScreen = document.getElementById('startscreen');
+    startScreen.querySelector('.screen__quit').classList.add('is--hidden');
+    startScreen.style.opacity = 0;
+    startScreen.classList.add('is--hidden');
+    this.showUI();
+
+    const { x, y } = GameState.getGameProp('playerPosition');
+    const eventObjectId = TutorialManager.setupSpecialEvent('check-the-beach', x, y);
+    Cards.addSingleSpecialEventCard(eventObjectId);
+    Cards.renderCardDeck();
   },
 
   handleMapClick: function () {

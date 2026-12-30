@@ -154,11 +154,13 @@ export default {
     Cooking.checkAllCookingModeCards();
     Crafting.checkCraftingPrerequisits();
 
-    WorldOrchestration.setupMap('start');
-
     if (Props.getGameProp('tutorial')) {
+      WorldOrchestration.setupMap('tutorial');
       TutorialManager.setupTutorialMap();
+    } else {
+      WorldOrchestration.setupMap('start');
     }
+
     TutorialManager.setupAllEvents();
 
     if (Props.getGameProp('character') === 'furbuddy') {
@@ -195,7 +197,6 @@ export default {
       'restart',
       'resume',
       'quit',
-      'card-tutorial-confirm',
     ];
     return classes.find(cls => element.classList.contains(cls));
   },
@@ -246,8 +247,8 @@ export default {
             break;
           case 'start-tutorial':
             this.prepareGameStart();
-            this.switchToScreen3();
             Preloading.preloadTutorial();
+            this.startTutorial();
             break;
           case 'restart':
             await TimingUtils.wait(300);
@@ -265,10 +266,6 @@ export default {
             } else {
               document.location.reload();
             }
-            break;
-          case 'card-tutorial-confirm':
-            this.prepareGameStart();
-            this.startTutorial();
             break;
           default: {
             const character = target.closest('.button')?.getAttribute('data-character');
@@ -397,15 +394,6 @@ export default {
     document.querySelector('#startscreen .screen__update')?.classList.remove('is--hidden');
   },
 
-  switchToScreen3: function () {
-    Audio.sfx('shuffle-paper');
-    document.querySelector('#startscreen .screen__2')?.classList.add('is--hidden');
-    document.querySelector('#startscreen .screen__2a')?.classList.add('is--hidden');
-    document.querySelector('#startscreen .screen__update')?.classList.add('is--hidden');
-    document.querySelector('#startscreen .screen__3')?.classList.remove('is--hidden');
-    document.getElementById('tutorial-beginning')?.classList.remove('is--hidden');
-  },
-
   switchToGameOverScreen: function () {
     let startScreen = document.getElementById('startscreen');
     let reasonDead = document.getElementById('reason-dead');
@@ -430,7 +418,7 @@ export default {
     window.setTimeout(() => {
       startScreen.querySelector('.screen__1').classList.add('is--hidden');
       startScreen.querySelector('.screen__2').classList.add('is--hidden');
-      startScreen.querySelector('.screen__3').classList.add('is--hidden');
+      startScreen.querySelector('.screen__letter_tutorial').classList.add('is--hidden');
       startScreen.querySelector('.screen__win').classList.add('is--hidden');
       startScreen.querySelector('.screen__dead').classList.remove('is--hidden');
       startScreen.style.opacity = 1;
@@ -444,7 +432,7 @@ export default {
     window.setTimeout(() => {
       startScreen.querySelector('.screen__1').classList.add('is--hidden');
       startScreen.querySelector('.screen__2').classList.add('is--hidden');
-      startScreen.querySelector('.screen__3').classList.add('is--hidden');
+      startScreen.querySelector('.screen__letter_tutorial').classList.add('is--hidden');
       startScreen.querySelector('.screen__dead').classList.add('is--hidden');
       startScreen.querySelector('.screen__win').classList.remove('is--hidden');
       startScreen.style.opacity = 1;

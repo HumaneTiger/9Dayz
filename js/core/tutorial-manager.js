@@ -1,6 +1,5 @@
 // @ts-check
 /**
- * @import { WeaponDefinition } from '../../data/definitions/weapons-definitions.js'
  * @import { TutorialEvent, SpecialEvent } from '../../data/definitions/tutorial-definitions.js'
  */
 
@@ -28,25 +27,35 @@ export default {
   },
 
   /** Tutorial-specific map setup
-   * For now it only sets up the building with the weapon and the zed, but it can be expanded in the future if needed
+   * Setting up buildings with specific loot
+   * no infested state is hard wired in ObjectFactory.setupBuilding() for tutorial mode
+   * no locked state is hard wired in ObjectFactory.setupBuilding() for tutorial mode
+   * the additional basement for the farm-house prevents random corpses from spawning
    * @returns {void}
    */
   setupTutorialMap: function () {
     ObjectFactory.setupBuilding(
-      18,
-      44,
+      19,
+      38,
+      ['log-cabine'],
+      false,
+      LootUtils.forceLootItemList(['drink-1', 'snack-1', 'axe'])
+    );
+    ObjectFactory.setupBuilding(
+      27,
+      37,
+      ['farm-house'],
+      false,
+      LootUtils.forceLootItemList(['captains-letter'])
+    );
+    ObjectFactory.setupBuilding(
+      22,
+      41,
       ['crate'],
       false,
-      LootUtils.forceLootItemList(['drink-5', 'fruit-bread', 'wooden-club'])
+      LootUtils.forceLootItemList(['bone-hook', 'rope', 'straw-wheet'], 2)
     );
-    /** @type {WeaponDefinition} */
-    const axeProps = Props.getWeaponDefinition('axe');
-    ObjectFactory.setupWeapon(18, 44, 'axe', {
-      attack: axeProps.attack / 2,
-      defense: axeProps.defense / 2,
-      durability: axeProps.durability / 2,
-    });
-    ObjectFactory.setZedAt(18, 42, 1, 3, 2); // weak zed for tutorial
+    ObjectFactory.setZedAt(23, 33, 1, 4, 8); // normal zed for tutorial
   },
 
   setupAllEvents: function () {
@@ -75,6 +84,10 @@ export default {
    */
   setupSpecialEvent: function (eventId, x, y) {
     const specialEvents = this.getSpecialEvents();
+    if (!specialEvents[eventId]) {
+      console.error('Special event not found:', eventId);
+      return 0;
+    }
     const currentObjectsIdCounter = Props.setEventAt(
       x,
       y,

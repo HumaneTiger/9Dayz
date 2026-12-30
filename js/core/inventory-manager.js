@@ -103,7 +103,13 @@ export default {
     const itemProps = items[item],
       oldTotal = inventory.itemNumbers;
 
-    if (inventory.items[item] !== undefined) {
+    if (item === 'captains-letter') {
+      // special case for captains-letter, trigger opening the letter tutorial screen
+      EventManager.emit(EVENTS.TUTORIAL_OPEN_CAPTAINS_LETTER, {
+        item: item,
+      });
+      return;
+    } else if (inventory.items[item] !== undefined) {
       // item was added to inventory before
       inventory.items[item].amount += addAmount;
       inventory.items[item].amount < 0 ? (inventory.items[item].amount = 0) : false;
@@ -120,6 +126,7 @@ export default {
       });
     } else {
       console.log('adding item "' + item + '" to inventory failed');
+      return;
     }
     this.calcTotalInventoryItems();
 

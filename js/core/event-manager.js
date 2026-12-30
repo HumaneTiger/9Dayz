@@ -22,6 +22,7 @@ export const EVENTS = {
   PLAYER_LEFT_SHIP: 'player:leftShip',
   PLAYER_ENTERED_TILE: 'player:enteredTile',
   NEW_OBJECTS_ADDED: 'objects:added',
+  TUTORIAL_OPEN_CAPTAINS_LETTER: 'tutorial:openCaptainsLetter',
 };
 
 /**

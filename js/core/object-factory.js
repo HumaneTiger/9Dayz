@@ -220,7 +220,10 @@ export default {
       const lootItemList = this.createBuildingLootItemList(buildingName, forceLootItemList);
 
       /* buildings define a "locked" property which can be a number (probability out of 10), or 11 for always locked */
-      const locked = props.locked === 11 ? true : Math.random() * props.locked > 1 ? true : false;
+      /* except for tutorial mode, where we want to force buildings not to be locked except if explicitly set */
+      const locked =
+        props.locked === 11 ||
+        (!GameState.getGameProp('tutorial') && Math.random() * props.locked > 1);
 
       // Pre-generate random key if the building is locked
       let hasKey = false;
@@ -229,7 +232,10 @@ export default {
       }
 
       // Random infested state
-      const infested = buildingType === 'house' && Math.random() < 0.5 ? true : false;
+      const infested =
+        !GameState.getGameProp('tutorial') && buildingType === 'house' && Math.random() < 0.5
+          ? true
+          : false;
 
       // Pre-generate creatures if the building is infested
       /** @type {CreatureObject[]} */
@@ -248,10 +254,11 @@ export default {
 
       // for certain buildings, add additional buildings which spawn when the building is searched
       /** @type {Array<AdditionalGameObject>} */
-      let additionalGameObjects = [];
-      additionalGameObjects = Array.isArray(forceAdditionalGameObjects)
-        ? forceAdditionalGameObjects
-        : this.createAdditionalGameObjects(buildingType, buildingName, x, y);
+      const additionalGameObjects = GameState.getGameProp('tutorial')
+        ? []
+        : Array.isArray(forceAdditionalGameObjects)
+          ? forceAdditionalGameObjects
+          : this.createAdditionalGameObjects(buildingType, buildingName, x, y);
 
       // Assign a stable object ID
       const currentObjectsIdCounter = ObjectState.addObjectIdAt(x, y);

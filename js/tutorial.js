@@ -170,15 +170,6 @@ export default {
           );
           specialEventObjectIds.push(objectId);
         }
-        if (object.locked && object.type !== 'car' && !Props.getGameProp('firstBuildingLocked')) {
-          Props.setGameProp('firstBuildingLocked', true);
-          let objectId = TutorialManager.setupSpecialEvent(
-            'locked-building',
-            playerPosition.x,
-            playerPosition.y
-          );
-          specialEventObjectIds.push(objectId);
-        }
         if (object.locked && object.type === 'car' && !Props.getGameProp('firstCarLocked')) {
           Props.setGameProp('firstCarLocked', true);
           let objectId = TutorialManager.setupSpecialEvent(
@@ -255,12 +246,6 @@ export default {
         );
         specialEventObjectIds.push(objectId);
       }
-      /*
-      if (document.getElementById('inventory').classList.contains('active') && Props.getGameProp('firstInventoryOpen') === false) {
-        Props.setGameProp('firstInventoryOpen', true);
-        let objectId = TutorialManager.setupSpecialEvent('almanac', playerPosition.x, playerPosition.y);
-        specialEventObjectIds.push(objectId);
-      }*/
     }
     return specialEventObjectIds;
   },

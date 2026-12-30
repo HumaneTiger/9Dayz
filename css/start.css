@@ -245,7 +245,6 @@
   padding: 14px 20px;
 }
 
-.card-tutorial .button,
 #startscreen .button {
   cursor: pointer;
   background-color: rgba(255, 254, 251, 1);
@@ -286,7 +285,6 @@
   display: block;
   margin-bottom: -1em;
 }
-.card-tutorial .button:not(.inactive):hover,
 #startscreen .button:not(.inactive):hover {
   transform: scale(1.1);
   opacity: 1;
@@ -331,9 +329,8 @@
   z-index: 101;
   background-image: url(../img/tutorial/letter-blank.png);
   background-repeat: no-repeat;
-  background-size: contain;
+  background-size: 100% 100%;
   box-shadow: 0 4px 14px rgba(53, 35, 26, 0.5);
-  border-radius: 32px;
   font-family: 'Averia Serif Libre', serif;
   font-size: 20px;
   font-weight: 300;
@@ -342,17 +339,31 @@
   left: 50%;
   transform: translate(-50%, -50%);
   width: 498px;
-  height: 680px;
   padding: 30px 50px;
-}
 
-.card-tutorial .button {
-  display: inline-block;
-  width: 30%;
-}
+  .button {
+    display: inline-block;
+    width: 30%;
+  }
 
-.card-tutorial .text--smedium {
-  line-height: 0.6em;
+  .text--smedium {
+    line-height: 0.6em;
+  }
+
+  .card-tutorial-close {
+    cursor: pointer;
+    position: absolute;
+    right: 50px;
+    background: transparent;
+    border: 0 none;
+    font-family: 'Averia Serif Libre', serif;
+    font-size: 20px;
+
+    &:hover {
+      color: #ff925b;
+      text-decoration: underline;
+    }
+  }
 }
 
 #startscreen .screen__option {
