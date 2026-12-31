@@ -11,6 +11,9 @@ import {
 import TimingUtils from './utils/timing-utils.js';
 
 const characterContainer = document.getElementById('character');
+const weaponSlotTemplates = Array.from(characterContainer.querySelectorAll('.slot-1, .slot-2')).map(
+  slot => slot.cloneNode(true)
+);
 
 /**
  * Character module to handle character container interactions and character-related UI updates
@@ -99,12 +102,6 @@ export default {
       console.error('Inventory slots not found!');
       return;
     }
-    [slot1, slot2].forEach(slot => {
-      const weaponName = slot.dataset.item;
-      if (weaponName && !allInventoryWeapons[weaponName]?.amount) {
-        this.resetInventorySlot(slot);
-      }
-    });
     for (let weapon in allInventoryWeapons) {
       const weaponName = allInventoryWeapons[weapon].name;
       // find suitable slot for the weapon in inventory
@@ -155,18 +152,12 @@ export default {
     }
   },
 
-  resetInventorySlot: function (slot) {
-    const slotNumber = slot.classList.contains('slot-1') ? 'slot-1' : 'slot-2';
-    slot.className = `card weapon ${slotNumber}`;
-    delete slot.dataset.item;
-    slot.querySelector('.attack').textContent = '';
-    slot.querySelector('.shield').textContent = '';
-    slot.querySelector('.distance').textContent = '';
-    slot.querySelector('.durability-penalty')?.classList.remove('is--active');
-    slot.querySelectorAll('.upgrade').forEach(upgrade => {
-      upgrade.classList.add('is--hidden');
-      upgrade.classList.remove('nope');
-      delete upgrade.dataset.item;
+  resetInventorySlots: function () {
+    characterContainer.querySelectorAll('.slot-1, .slot-2').forEach((slot, index) => {
+      const template = weaponSlotTemplates[index];
+      if (template) {
+        slot.replaceWith(template.cloneNode(true));
+      }
     });
   },
 

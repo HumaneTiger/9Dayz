@@ -147,6 +147,7 @@ export default {
         Props.addItemToInventory(item, inventoryPresets[item]);
       }
     }
+    Character.resetInventorySlots();
     Props.endInventoryBatch();
   },
 
