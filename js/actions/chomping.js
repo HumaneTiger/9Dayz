@@ -10,10 +10,7 @@ export default function chomping(cardId, time, energy) {
   Cards.disableActions();
   Audio.sfx('bark');
 
-  const scoutMarker = document.getElementById('scoutmarker');
-  scoutMarker.style.left = Math.round(Player.getPlayerPosition().x * 44.4) + 'px';
-  scoutMarker.style.top = Math.round(Player.getPlayerPosition().y * 44.4) + 'px';
-  scoutMarker.classList.remove('is--hidden');
+  Map.showScoutMarkerForPlayer(Player.getPlayerPosition());
 
   ActionsOrchestration.fastForward(
     function (cardId) {

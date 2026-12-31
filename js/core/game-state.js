@@ -87,6 +87,7 @@ var game = {
     location.href.startsWith('http://127.0.0.1') || location.href.startsWith('http://localhost'),
   playerPosition: { x: 0, y: 0 },
   mapSize: { width: 49, height: 45 },
+  mapTileSize: 44.4,
   inventoryAlternativeUse: false,
   feedingCompanion: false,
   fuelingShip: false,

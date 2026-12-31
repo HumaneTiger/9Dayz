@@ -33,10 +33,22 @@ export default {
 
   showScoutMarkerFor: function (cardId) {
     const object = Props.getObject(cardId);
-    const scoutMarker = document.getElementById('scoutmarker');
+    this.showScoutMarkerAt(object.x, object.y);
+  },
 
-    scoutMarker.style.left = `${Math.round(object.x * 44.4)}px`;
-    scoutMarker.style.top = `${Math.round(object.y * 44.4)}px`;
+  /**
+   * @param {{ x: number, y: number }} position
+   */
+  showScoutMarkerForPlayer: function (position) {
+    this.showScoutMarkerAt(position.x, position.y);
+  },
+
+  showScoutMarkerAt: function (x, y) {
+    const scoutMarker = document.getElementById('scoutmarker');
+    const mapTileSizePx = Props.getGameProp('mapTileSize');
+
+    scoutMarker.style.left = `${Math.round(x * mapTileSizePx)}px`;
+    scoutMarker.style.top = `${Math.round(y * mapTileSizePx)}px`;
     scoutMarker.classList.remove('is--hidden');
   },
 
@@ -50,10 +62,11 @@ export default {
       const x = object.x,
         y = object.y,
         group = object.group;
+      const mapTileSizePx = Props.getGameProp('mapTileSize');
 
-      const iconLeft = Math.round(x * 44.4 + 12);
-      const iconTop = Math.round(y * 44.4 + 3);
-      const areaTop = Math.round(y * 44.4 + 8);
+      const iconLeft = Math.round(x * mapTileSizePx + 12);
+      const iconTop = Math.round(y * mapTileSizePx + 3);
+      const areaTop = Math.round(y * mapTileSizePx + 8);
 
       const buildingProps = BuildingDefinitions.buildingProps[object.name];
       const iconType = buildingProps?.onBoardOnly ? 'onboard' : 'onmap';
@@ -149,12 +162,14 @@ export default {
   },
 
   moveMapXTo: function (x) {
-    MapManager.setPositionX(x * 44.4);
+    MapManager.setPositionX(x * Props.getGameProp('mapTileSize'));
     this.updateMapPosition();
   },
 
   moveMapYTo: function (y) {
-    MapManager.setPositionY((MapManager.getMapPosition().refY - y) * 44.4);
+    MapManager.setPositionY(
+      (MapManager.getMapPosition().refY - y) * Props.getGameProp('mapTileSize')
+    );
     this.updateMapPosition();
   },
 
@@ -168,8 +183,9 @@ export default {
     if (targetLocations[target] && !MapManager.currentMap.shownLocations.includes(target)) {
       const x = targetLocations[target].coords[0];
       const y = targetLocations[target].coords[1];
-      const locationLeft = Math.round(x * 44.4 + offset.left);
-      const locationTop = Math.round(y * 44.4 + offset.top);
+      const mapTileSizePx = Props.getGameProp('mapTileSize');
+      const locationLeft = Math.round(x * mapTileSizePx + offset.left);
+      const locationTop = Math.round(y * mapTileSizePx + offset.top);
       mapCover.insertAdjacentHTML(
         'beforeend',
         `<span class='location ${targetLocations[target].specialLoot ? 'special-loot' : ''}' style='top: ${locationTop}px; left: ${locationLeft}px;'>${target}</span>`
@@ -207,8 +223,9 @@ export default {
   },
 
   addNewMask: function (x, y) {
-    const maskX = x * 44.4 * 4 + 40;
-    const maskY = y * 44.4 * 4;
+    const mapTileSizePx = Props.getGameProp('mapTileSize');
+    const maskX = x * mapTileSizePx * 4 + 40;
+    const maskY = y * mapTileSizePx * 4;
     const fogGradient = mapFog2dCtx.createRadialGradient(maskX, maskY, 300, maskX, maskY, 100);
     fogGradient.addColorStop(0, 'rgba(0,0,0,0)');
     fogGradient.addColorStop(1, 'rgba(0,0,0,1)');

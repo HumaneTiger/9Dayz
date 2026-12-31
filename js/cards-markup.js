@@ -50,6 +50,7 @@ export default {
     const object = Props.getObject(id);
     const iconEl = document.querySelector(`.icon-${id}`);
     const scale = Props.getGameProp('scaleFactor');
+    const mapTileSizePx = Props.getGameProp('mapTileSize');
     const viewportRect = document.getElementById('viewport').getBoundingClientRect();
     const cardHeight = 450 / 2;
     if (iconEl) {
@@ -64,7 +65,7 @@ export default {
       };
     }
     return {
-      left: Math.round(object.x * 44.4 - 120),
+      left: Math.round(object.x * mapTileSizePx - 120),
       top: 600,
     };
   },

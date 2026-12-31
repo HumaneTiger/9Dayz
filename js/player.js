@@ -15,6 +15,17 @@ import Viewport from './viewport.js';
 const playerPosition = GameState.getGameProp('playerPosition');
 
 let player = document.getElementById('player');
+const MAP_FOLLOW_MIN_X = 12;
+const MAP_FOLLOW_MAX_X = 29;
+const MAP_FOLLOW_MIN_Y = 20;
+const MAP_FOLLOW_MAX_Y = 40;
+const PLAYER_SCREEN_LEFT_X = 550;
+const PLAYER_SCREEN_RIGHT_X = 1304;
+const PLAYER_SCREEN_OFFSET_X = 17;
+const PLAYER_SCREEN_BASELINE_Y = 885;
+const MAP_ZOOM_THRESHOLD_Y = 16;
+const MAP_ZOOM_SCALE = 1.1;
+const MAP_UNCOVER_INTERVAL_TILES = 4;
 
 export default {
   init: function () {
@@ -43,13 +54,6 @@ export default {
   initPlayer: function () {
     Ui.showUI();
     this.movePlayerTo(playerPosition.x, playerPosition.y);
-    if (playerPosition.y < 20) {
-      Map.moveMapYTo(20);
-    } else if (playerPosition.y > 40) {
-      Map.moveMapYTo(40);
-    } else {
-      Map.moveMapYTo(playerPosition.y);
-    }
     Map.mapUncoverAt(playerPosition.x, playerPosition.y);
     window.setTimeout(() => {
       Cards.enableActions();
@@ -68,35 +72,39 @@ export default {
   },
 
   movePlayerTo: function (x, y) {
+    const mapTileSizePx = GameState.getGameProp('mapTileSize');
     /* handle horizontal position */
-    if (x <= 12) {
-      Map.moveMapXTo(12 - x);
-      player.style.left = '550px';
-    } else if (x >= 29) {
-      Map.moveMapXTo(29 - x);
-      player.style.left = '1304px';
+    let cameraX = 0;
+    if (x <= MAP_FOLLOW_MIN_X) {
+      cameraX = MAP_FOLLOW_MIN_X - x;
+      player.style.left = `${PLAYER_SCREEN_LEFT_X}px`;
+    } else if (x >= MAP_FOLLOW_MAX_X) {
+      cameraX = MAP_FOLLOW_MAX_X - x;
+      player.style.left = `${PLAYER_SCREEN_RIGHT_X}px`;
     } else {
-      player.style.left = Math.round(x * 44.4 + 17) + 'px'; // default horizontal pos before zoom
+      player.style.left = `${Math.round(x * mapTileSizePx + PLAYER_SCREEN_OFFSET_X)}px`;
     }
+    Map.moveMapXTo(cameraX);
     /* handle vertical position */
-    if (y < 20) {
-      player.style.top = 885 - Math.round((20 - y) * 44.4) + 'px';
-    } else if (y > 40) {
-      player.style.top = 885 + Math.round((y - 40) * 44.4) + 'px';
+    if (y < MAP_FOLLOW_MIN_Y) {
+      player.style.top = `${PLAYER_SCREEN_BASELINE_Y - Math.round((MAP_FOLLOW_MIN_Y - y) * mapTileSizePx)}px`;
+    } else if (y > MAP_FOLLOW_MAX_Y) {
+      player.style.top = `${PLAYER_SCREEN_BASELINE_Y + Math.round((y - MAP_FOLLOW_MAX_Y) * mapTileSizePx)}px`;
     } else {
-      player.style.top = '885px';
+      player.style.top = `${PLAYER_SCREEN_BASELINE_Y}px`;
     }
-    if (y < 16) {
-      Viewport.zoomMap(0, 1.1);
+    if (y < MAP_ZOOM_THRESHOLD_Y) {
+      Viewport.zoomMap(0, MAP_ZOOM_SCALE);
     } else {
       Viewport.resetZoom();
     }
-    if (playerPosition.y >= 20 && playerPosition.y <= 40) {
-      Map.moveMapYTo(y);
-    }
-    if (x % 4 === 0 || y % 4 === 0) {
+    const cameraY = Math.max(MAP_FOLLOW_MIN_Y, Math.min(MAP_FOLLOW_MAX_Y, y));
+    Map.moveMapYTo(cameraY);
+    /* uncover map at player position */
+    if (x % MAP_UNCOVER_INTERVAL_TILES === 0 || y % MAP_UNCOVER_INTERVAL_TILES === 0) {
       Map.mapUncoverAt(x, y);
     }
+    /* update player hint position */
     document.getElementById('player-hint').style.left = player.style.left;
     document.getElementById('player-hint').style.top = player.style.top;
   },

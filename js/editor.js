@@ -228,11 +228,12 @@ export default {
     let mouseX, mouseY;
 
     if (!squareFreeze) {
+      const mapTileSizePx = Props.getGameProp('mapTileSize');
       mouseX = Math.floor(
-        (ev.clientX - viewportRect.left) / Props.getGameProp('scaleFactor') / 44.4
+        (ev.clientX - viewportRect.left) / Props.getGameProp('scaleFactor') / mapTileSizePx
       );
       mouseY = Math.floor(
-        (ev.clientY - 23 - viewportRect.top) / Props.getGameProp('scaleFactor') / 44.4
+        (ev.clientY - 23 - viewportRect.top) / Props.getGameProp('scaleFactor') / mapTileSizePx
       );
 
       squareX = mouseX;
@@ -245,8 +246,8 @@ export default {
       }
       cardConsoleContainer.querySelector('.selected-square').textContent =
         '(' + squareX + ', ' + squareY + ')';
-      document.getElementById('square-marker').style.left = mouseX * 44.4 + 'px';
-      document.getElementById('square-marker').style.top = mouseY * 44.4 + 23 + 'px';
+      document.getElementById('square-marker').style.left = mouseX * mapTileSizePx + 'px';
+      document.getElementById('square-marker').style.top = mouseY * mapTileSizePx + 23 + 'px';
       Map.mapUncoverAt(squareX, squareY);
     }
   },
