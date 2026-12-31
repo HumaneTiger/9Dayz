@@ -36,8 +36,8 @@ export default {
         `
       <div id="tutorial-intro">
         <img src="./img/tutorial/intro-step-1.png" class="tutorial-step intro-tutorial-step-1 fading">
-        <img src="./img/tutorial/intro-step-2.png" class="tutorial-step intro-tutorial-step-2">
-        <img src="./img/tutorial/intro-step-3.png" class="tutorial-step intro-tutorial-step-3">
+        <img src="./img/tutorial/intro-step-2.png" class="tutorial-step intro-tutorial-step-2 fading">
+        <img src="./img/tutorial/intro-step-3.png" class="tutorial-step intro-tutorial-step-3 fading">
         <p class="screen__paragraph align--center text--smedium hint-continue to--center pulsate is--hidden">
           <span class="current-step">1/3</span>
           Press any key to continue...
@@ -52,7 +52,7 @@ export default {
     document.querySelector('.hint-continue').classList.remove('is--hidden');
   },
 
-  continueIntroTutorial: function () {
+  continueIntroTutorial: async function () {
     introTutorialStep++;
     switch (introTutorialStep) {
       case 1:
@@ -70,8 +70,9 @@ export default {
       default:
         Props.setGameProp('tutorialIntro', false);
         introTutorialStep = 0;
+        document.querySelector('.hint-continue').classList.add('is--hidden');
         document.querySelector('.intro-tutorial-step-3').classList.remove('is--active');
-        TimingUtils.wait(500);
+        await TimingUtils.wait(500);
         document.getElementById('tutorial-intro').remove();
         Props.pauseGame(false);
         break;
