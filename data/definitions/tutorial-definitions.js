@@ -54,7 +54,7 @@ export default {
     },
     '23-32-a': {
       title: 'Zombie 101',
-      text: 'Try to lure Zeds towards you. Attacking them will cause others in the area join the fight. When you walk right into them, they  will attack you first.',
+      text: 'Try to lure single Zeds towards you. An Attack will cause others in the area join the fight. When you walk right into them, they  will attack you first.',
       highlightObjects: 'zombie',
     },
     '23-32-b': {
@@ -71,13 +71,13 @@ export default {
       text: 'The content of the shed should help you craft a fishing rod and campfire. An axe is needed to break the locked door. Or maybe you find the key?<br><img src="./img/card/status-locked.png">',
       highlightObjects: 'container',
     },
+    /* won't work in tutorial mode any more */
     '10-44': {
       title: 'A companion!',
       text: '<img src="./img/animals/doggy-portrait.png"><br>A small dog is bravely facing one of these monsters! He looks like he could be a little down.',
       showAlways: true,
       highlightObjects: 'animal',
     },
-    /* won't work in tutorial any more */
     '18-29': {
       title: 'The Horde!',
       text: 'You see a huge horde of Zombies slowly shambling across the street. At this speed it will take days before they are gone. You better turn around and search for an alternative route!',

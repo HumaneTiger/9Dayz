@@ -2,7 +2,13 @@ import Props from './props.js';
 import Player from './player.js';
 import Audio from './audio.js';
 import TimingUtils from './utils/timing-utils.js';
-import { TutorialManager, CardsManager, PlayerManager, InventoryManager } from './core/index.js';
+import {
+  TutorialManager,
+  CardsManager,
+  PlayerManager,
+  InventoryManager,
+  MapManager,
+} from './core/index.js';
 import { CardsDefinitions } from '../data/index.js';
 
 let battleTutorialStep = 0,
@@ -179,7 +185,11 @@ export default {
           );
           specialEventObjectIds.push(objectId);
         }
-        /*if (object.zednearby && !Props.getGameProp('firstZedNearby')) {
+        if (
+          MapManager.currentMapKey !== 'tutorial' &&
+          object.zednearby &&
+          !Props.getGameProp('firstZedNearby')
+        ) {
           Props.setGameProp('firstZedNearby', true);
           let objectId = TutorialManager.setupSpecialEvent(
             'hostiles-nearby',
@@ -187,7 +197,7 @@ export default {
             playerPosition.y
           );
           specialEventObjectIds.push(objectId);
-        }*/
+        }
         if (
           object.dead &&
           (object.group === 'animal' || object.type === 'rat') &&
@@ -222,6 +232,7 @@ export default {
       });
 
       if (
+        MapManager.currentMapKey !== 'tutorial' &&
         crafting.total &&
         !Props.getGameProp('firstAxeCraft') &&
         InventoryManager.inventoryContains('tape') &&

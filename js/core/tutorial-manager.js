@@ -57,7 +57,8 @@ export default {
     ObjectFactory.setupBuilding(24, 39, ['small-tree'], {
       items: LootUtils.forceLootItemList(['stone']),
     });
-    ObjectFactory.setZedAt(23, 32, 1, 4, 8); // normal zed for tutorial
+    ObjectFactory.setZedAt(23, 32, 1, 6, 8);
+    ObjectFactory.setZedAt(22, 32, 1, 2, 4);
   },
 
   setupAllEvents: function () {

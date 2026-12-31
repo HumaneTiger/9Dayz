@@ -190,7 +190,7 @@ export default {
     { x: 22, y: 38, buildings: ['field'] },
     { x: 22, y: 33, buildings: ['small-tree'] },
     { x: 23, y: 41, buildings: ['jetty'] },
-    { x: 23, y: 32, buildings: ['car-2'] },
+    { x: 24, y: 32, buildings: ['small-tree'] },
     { x: 26, y: 37, buildings: ['small-tree'] },
     { x: 27, y: 35, buildings: ['big-tree'] },
     { x: 24, y: 37, buildings: ['signpost-tutorial'] },

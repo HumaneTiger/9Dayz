@@ -351,10 +351,7 @@ export default {
         forCharactersOnly: ['treehugger'],
       },
     ],
-    farm: [
-      { id: 'gather', label: 'gather', time: 15, energy: -10 },
-      { id: 'scout-area', label: 'scout area', time: 30 },
-    ],
+    farm: [{ id: 'gather', label: 'gather', time: 15, energy: -10 }],
     tree: [
       { id: 'gather', label: 'gather', time: 15, energy: -5 },
       { id: 'cut-down', label: 'cut down', time: 25, energy: -25, excludeObjects: ['big-tree'] },
