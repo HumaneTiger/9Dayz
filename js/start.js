@@ -51,7 +51,7 @@ export default {
       document.querySelector('#startscreen .screen__2').classList.add('is--hidden');
       Props.setGameProp('startMode', 2);
       this.prepareGameStart();
-      this.initProps();
+      this.initGame();
       this.startReal();
     }
     */
@@ -99,7 +99,29 @@ export default {
     }
   },
 
-  initProps: function () {
+  initGame: function () {
+    Props.setGameProp('tutorial', false);
+    this.initializeRunInventory();
+    this.initializeInventorySystems();
+    WorldOrchestration.setupMap('start');
+    this.setupMapEvents();
+    this.spawnStartingCompanion();
+    this.initializePlayerStats(75);
+    this.initializeGameplaySystems();
+  },
+
+  initTutorial: function () {
+    Props.setGameProp('tutorial', true);
+    this.initializeRunInventory();
+    this.initializeInventorySystems();
+    WorldOrchestration.setupMap('tutorial');
+    TutorialManager.setupTutorialMap();
+    this.setupMapEvents();
+    this.initializePlayerStats(100);
+    this.initializeGameplaySystems();
+  },
+
+  initializeRunInventory: function () {
     const inventoryPresets = Props.getInventoryPresets(Props.getGameProp('character'));
     RngUtils.init(Props.getGameProp('gameSeed'));
 
@@ -107,39 +129,6 @@ export default {
     Props.beginInventoryBatch();
     if (Props.getGameProp('local')) {
       //Props.addWeaponToInventory('improvised-axe', 1, { durability: 2 });
-      //Props.addWeaponToInventory('wooden-club', 1, { durability: 2 });
-      /*
-      Player.setPlayerPosition(
-        Props.getGameProp('playerPosition').x,
-        Props.getGameProp('playerPosition').y
-      );
-      */
-      /*
-      ObjectFactory.setupWeapon(
-        Props.getGameProp('playerPosition').x,
-        Props.getGameProp('playerPosition').y,
-        'barricades'
-      );
-      ObjectFactory.setZedAt(
-        Props.getGameProp('playerPosition').x,
-        Props.getGameProp('playerPosition').y - 1,
-        4
-      );
-      */
-      /*
-      Props.addItemToInventory('honey', 1);
-      Props.addItemToInventory('fruit-1', 1);
-      Props.addItemToInventory('mallet', 1);
-      Props.addItemToInventory('rosehip', 1);
-      Props.addItemToInventory('acorn', 2);
-      Props.addItemToInventory('hawthorn', 2);
-      Props.addItemToInventory('stump', 2);
-      Props.addItemToInventory('meat', 2);
-      Props.addItemToInventory('tape', 4);
-      Props.addItemToInventory('branch', 4);
-      Props.addItemToInventory('stone', 4);
-      Props.addItemToInventory('straw-wheet', 4);
-      */
     }
     if (inventoryPresets && Object.keys(inventoryPresets).length) {
       for (let item in inventoryPresets) {
@@ -147,36 +136,43 @@ export default {
       }
     }
     Props.endInventoryBatch();
+  },
 
+  initializeInventorySystems: function () {
     Items.generateInventorySlots();
     Items.fillInventorySlots();
     Character.updateInventorySlots();
     Cooking.checkAllCookingModeCards();
     Crafting.checkCraftingPrerequisits();
+  },
 
-    if (Props.getGameProp('tutorial')) {
-      WorldOrchestration.setupMap('tutorial');
-      TutorialManager.setupTutorialMap();
-    } else {
-      WorldOrchestration.setupMap('start');
-    }
-
+  setupMapEvents: function () {
     TutorialManager.setupAllEvents();
+  },
 
+  spawnStartingCompanion: function () {
     if (Props.getGameProp('character') === 'furbuddy') {
       const playerPosition = Props.getGameProp('playerPosition');
       Props.spawnCompanionAt(playerPosition.x, playerPosition.y, 'doggy');
     } else {
       Props.spawnCompanionAt(12, 44, 'doggy');
     }
+  },
 
+  initializePlayerStats: function (energy) {
     Props.changePlayerProp('health', 100);
     Props.changePlayerProp('food', 65);
     Props.changePlayerProp('thirst', 70);
-    Props.changePlayerProp('energy', 75);
+    Props.changePlayerProp('energy', energy);
+  },
 
+  initializeGameplaySystems: function () {
     Player.init();
     Items.init();
+  },
+
+  endTutorial: function () {
+    // nor als vorbereitung
   },
 
   restoreCheckpoint: function (saveCheckpoint) {
@@ -189,7 +185,7 @@ export default {
   // just finds a class among a predefined set
   getActionType: function (element) {
     const classes = [
-      'start-real',
+      'start-new',
       'start-game',
       'back-screen-2',
       'continue-real',
@@ -220,7 +216,7 @@ export default {
       if (action) {
         const actionType = this.getActionType(action);
         switch (actionType) {
-          case 'start-real':
+          case 'start-new':
             Audio.sfx('click');
             localStorage.removeItem('saveCheckpoint');
             this.prepareGameStart();
@@ -229,7 +225,7 @@ export default {
           case 'start-game':
             if (!action.classList.contains('not--available')) {
               Audio.sfx('click');
-              this.initProps();
+              this.initGame();
               this.startReal();
             } else {
               Audio.sfx('nope');
@@ -248,6 +244,8 @@ export default {
           case 'start-tutorial':
             this.prepareGameStart();
             Preloading.preloadTutorial();
+            this.initTutorial();
+            this.startGame();
             this.startTutorial();
             break;
           case 'restart':
@@ -349,9 +347,6 @@ export default {
   },
 
   startTutorial: function () {
-    Props.setGameProp('tutorial', true);
-    this.initProps();
-    this.startGame();
     Props.pauseGame(true);
     Tutorial.triggerIntroTutorial();
   },

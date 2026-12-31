@@ -6,11 +6,8 @@ import ActionsOrchestration from '../actions-orchestration.js';
 
 export default function gotIt(cardId) {
   const object = Props.getObject(cardId);
-  if (object && object.title === 'You found it!') {
-    Start.switchToWinScreen();
-  } else if (object.title === 'Waking Up') {
-    document.getElementById('player').classList.remove('highlight');
-    document.getElementById('player-hint').classList.add('is--hidden');
+  if (object && object.title === 'And So It Begins') {
+    Start.endTutorial();
   }
   ActionsOrchestration.endAction(cardId);
   Cards.removeCard(cardId);
