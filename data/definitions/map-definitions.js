@@ -29,7 +29,8 @@ const mapSize = { width: 49, height: 45 };
  * @property {PathGrid} paths - 2D array where each [x][y] is a Coordinate (boolean) representing if a path exists
  * @property {MapPosition} mapPosition - The current position of the map with reference points and actual x, y coordinates
  * @property {MapCoordinate} playerStartPosition - Initial player position on this map
- * @property {MapCoordinate} shipHotSpot - The position of the ship's hot spot on the map
+ * @property {MapCoordinate} [shipHotSpot] - The optional position of the ship's hot spot on the map
+ * @property {Record<string, MapCoordinate>} [hordePositions] - Optional horde positions, keyed by horde identifier
  * @property {number[][]} uncoveredCoords - Runtime state: game coords that have been uncovered (fog removed)
  * @property {string[]} shownLocations - Runtime state: target location names that have been revealed on the map
  */
@@ -61,6 +62,10 @@ export default {
       x: 31,
       y: 8,
     },
+    hordePositions: {
+      'horde-1': { x: 18, y: 26 },
+      'horde-2': { x: 35, y: 17 },
+    },
     /** @type {number[][]} */
     uncoveredCoords: [],
     /** @type {string[]} */
@@ -80,10 +85,6 @@ export default {
     playerStartPosition: {
       x: 19,
       y: 37,
-    },
-    shipHotSpot: {
-      x: 31,
-      y: 8,
     },
     /** @type {number[][]} */
     uncoveredCoords: [],

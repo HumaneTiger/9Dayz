@@ -38,22 +38,11 @@
     top 1s linear,
     transform 0.1s ease-out;
 }
-.horde-warning-1,
-.horde-warning-2 {
+.horde-warning {
   position: fixed;
   transform: scale(0.7);
   width: 120px;
   height: 120px;
   background-image: url(../img/ui/horde-warning.png);
   z-index: 98;
-}
-.horde-warning-1 {
-  position: fixed;
-  left: 760px;
-  top: 560px;
-}
-.horde-warning-2 {
-  position: fixed;
-  left: 1494px;
-  top: 134px;
 }

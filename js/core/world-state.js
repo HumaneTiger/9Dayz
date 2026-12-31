@@ -42,7 +42,7 @@ function createMapWorldState(mapKey) {
     paths: Array.from({ length: width }, () => new Array(height)),
     mapPosition: { ...definition.mapPosition },
     playerStartPosition: { ...definition.playerStartPosition },
-    shipHotSpot: { ...definition.shipHotSpot },
+    ...(definition.shipHotSpot ? { shipHotSpot: { ...definition.shipHotSpot } } : {}),
     uncoveredCoords: [],
     shownLocations: [],
   };

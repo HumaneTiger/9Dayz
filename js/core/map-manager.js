@@ -180,7 +180,7 @@ export default {
   },
 
   /**
-   * @returns {MapCoordinate} - the current position of the map
+  * @returns {MapCoordinate | undefined} - the ship hot spot, if this map has one
    */
   getShipHotSpot: function () {
     return this.currentMap.shipHotSpot;
@@ -208,6 +208,8 @@ export default {
    */
   updateBoardingState: function (position) {
     const shipHotSpot = this.getShipHotSpot();
+    if (!shipHotSpot) return;
+
     if (position.x === shipHotSpot.x && position.y === shipHotSpot.y) {
       if (!GameState.getGameProp('onBoard')) {
         GameState.setGameProp('onBoard', true);

@@ -17,6 +17,7 @@ export default async function reading(cardId) {
     Map.showTargetLocation('Rocksprings');
   } else if (targetLocationName === 'signpost-2') {
     Map.showTargetLocation('Litchfield');
+    Map.showHordeWarning('horde-1');
   } else if (targetLocationName === 'signpost-3') {
     Map.showTargetLocation('Greenleafton');
   } else if (targetLocationName === 'signpost-4') {
@@ -27,6 +28,7 @@ export default async function reading(cardId) {
     Map.showTargetLocation('Camp Silverlake');
   } else if (targetLocationName === 'signpost-7') {
     Map.showTargetLocation('Harbor Gas Station');
+    Map.showHordeWarning('horde-2');
   } else if (targetLocationName === 'signpost-8') {
     Map.showTargetLocation('Autumnridge');
   } else if (targetLocationName === 'signpost-9') {
