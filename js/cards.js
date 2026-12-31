@@ -41,6 +41,11 @@ export default {
     });
   },
 
+  clearCardDeck: function () {
+    CardsManager.clearCardDeck();
+    CardsMarkup.clearCardDeck();
+  },
+
   handleTimeChange: function (time) {
     const hour = time.todayHours;
     const ticksPerHour = GameState.getGameProp('timeConfig').ticksPerHour;

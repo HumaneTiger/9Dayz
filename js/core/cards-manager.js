@@ -14,6 +14,12 @@ export default {
     return CardsDefinitions.cardDeck;
   },
 
+  clearCardDeck: function () {
+    CardsDefinitions.cardDeck.length = 0;
+    CardsDefinitions.cardDeckFilters.active = false;
+    CardsDefinitions.cardDeckFilters.filter = 'all';
+  },
+
   /**
    * Calculates and updates the distance of each card in the card deck from the player
    */

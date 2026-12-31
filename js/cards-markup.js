@@ -27,6 +27,15 @@ let smallTreeCounter = 1,
 export default {
   init: function () {},
 
+  clearCardDeck: function () {
+    cardsContainer.querySelectorAll('.card').forEach(card => card.remove());
+    cardsContainer.classList.remove('filter-active', 'cards-at-bottom');
+    cardsContainer.querySelector('.cards-filter-out').textContent = '0';
+    cardsContainer.querySelector('.cards-filter-out').classList.add('out');
+    document.getElementById('character').classList.remove('character-at-top', 'actions-locked');
+    document.getElementById('craft').classList.remove('actions-locked');
+  },
+
   getBuildingImageSource: function (buildingName, ready) {
     return ready
       ? `./img/buildings/${buildingName}-ready.png`

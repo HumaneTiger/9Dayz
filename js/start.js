@@ -1,6 +1,8 @@
 import Audio from './audio.js';
 import Player from './player.js';
 import Props from './props.js';
+import Map from './map.js';
+import Cards from './cards.js';
 import Items from './items.js';
 import Crafting from './crafting.js';
 import Tutorial from './tutorial.js';
@@ -21,10 +23,12 @@ import {
   TutorialManager,
   ShipManager,
   ObjectState,
+  InventoryManager,
 } from './core/index.js';
 
 const saveCheckpoint = JSON.parse(localStorage.getItem('saveCheckpoint'));
 const startscreenContainer = document.getElementById('startscreen');
+let gameplaySystemsInitialized = false;
 
 export default {
   init: function () {
@@ -60,6 +64,11 @@ export default {
 
   initCharacterSelection: function () {
     const character = Props.getGameProp('character');
+    document
+      .querySelectorAll(
+        '#startscreen .character__button.is--selected, .screen__menu div[data-character].is--selected'
+      )
+      .forEach(element => element.classList.remove('is--selected'));
     // preselect game character
     document
       .querySelector('.button[data-character="' + character + '"]')
@@ -127,6 +136,7 @@ export default {
 
     // TESTING
     Props.beginInventoryBatch();
+    InventoryManager.resetInventory();
     if (Props.getGameProp('local')) {
       //Props.addWeaponToInventory('improvised-axe', 1, { durability: 2 });
     }
@@ -167,19 +177,32 @@ export default {
   },
 
   initializeGameplaySystems: function () {
-    Player.init();
-    Items.init();
+    if (!gameplaySystemsInitialized) {
+      Player.init();
+      Items.init();
+      gameplaySystemsInitialized = true;
+    } else {
+      Player.initPlayer();
+    }
   },
 
   endTutorial: function () {
-    // nor als vorbereitung
+    Props.pauseGame(true);
+    Ui.hideUI();
+    Map.clearMapView();
+    Cards.clearCardDeck();
+
+    startscreenContainer.classList.remove('is--hidden');
+    startscreenContainer.style.opacity = 1;
+    document.querySelector('#startscreen .screen__1')?.classList.add('is--hidden');
+    this.chooseCharacter();
+    this.initCharacterSelection();
   },
 
   restoreCheckpoint: function (saveCheckpoint) {
     Checkpoint.restore(saveCheckpoint);
     RngUtils.init(Props.getGameProp('gameSeed'));
-    Player.init();
-    Items.init();
+    this.initializeGameplaySystems();
   },
 
   // just finds a class among a predefined set

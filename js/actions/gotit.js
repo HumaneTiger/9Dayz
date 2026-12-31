@@ -6,12 +6,13 @@ import ActionsOrchestration from '../actions-orchestration.js';
 
 export default function gotIt(cardId) {
   const object = Props.getObject(cardId);
-  if (object && object.title === 'And So It Begins') {
-    Start.endTutorial();
-  }
+  const isTutorialCompletionCard = object && object.title === 'And So It Begins';
   ActionsOrchestration.endAction(cardId);
   Cards.removeCard(cardId);
   Player.lockMovement(false);
   Player.updatePlayer(true);
   Cards.renderCardDeck();
+  if (isTutorialCompletionCard) {
+    Start.endTutorial();
+  }
 }

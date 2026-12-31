@@ -16,9 +16,10 @@ let canvasPrimed = false;
 let zoom = 1;
 let maxZoom = 1.9;
 
-let uncoverMatrix = new Array(15);
-for (var i = 0; i < uncoverMatrix.length; i += 1) {
-  uncoverMatrix[i] = new Array(30);
+let uncoverMatrix = createUncoverMatrix();
+
+function createUncoverMatrix() {
+  return Array.from({ length: 15 }, () => new Array(30));
 }
 
 export default {
@@ -32,6 +33,37 @@ export default {
     map.querySelector('.map-high img').src = `./img/map/${mapKey}/high.png`;
     map.querySelector('.map-middle img').src = `./img/map/${mapKey}/middle.png`;
     map.querySelector('.map-low img').src = `./img/map/${mapKey}/low.jpg`;
+    this.restoreUncoveredMap();
+  },
+
+  clearMapView: function () {
+    buidingsContainer.replaceChildren();
+    highlightsContainer.querySelectorAll('.danger-area').forEach(area => area.remove());
+    mapCover.querySelectorAll('.location').forEach(location => location.remove());
+    this.hideScoutMarker();
+    document.getElementById('ship-overlay').classList.add('is--hidden');
+
+    if (mapFog2dCtx) {
+      mapFog2dCtx.clearRect(0, 0, mapFog2dCtx.canvas.width, mapFog2dCtx.canvas.height);
+    }
+    canvasPrimed = false;
+    uncoverMatrix = createUncoverMatrix();
+    zoom = 1;
+    maxZoom = 1.9;
+    mapInner.style.transform = 'scale(1)';
+  },
+
+  restoreUncoveredMap: function () {
+    const uncoveredCoords = MapManager.currentMap?.uncoveredCoords;
+    if (!mapFog2dCtx || !fogImage.complete || !uncoveredCoords?.length) return;
+
+    this.primeCanvas();
+    uncoveredCoords.forEach(([x, y]) => {
+      const uncoverX = Math.floor(x / 4);
+      const uncoverY = Math.floor(y / 4);
+      uncoverMatrix[uncoverX][uncoverY] = true;
+      this.addNewMask(uncoverX, uncoverY);
+    });
   },
 
   zoomMap: function (deltaY, limitZoom) {

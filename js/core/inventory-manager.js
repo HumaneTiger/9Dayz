@@ -81,6 +81,22 @@ export default {
     });
   },
 
+  resetInventory: function () {
+    const oldTotal = inventory.itemNumbers;
+    inventory.items = {};
+    inventory.weapons = {};
+    inventory.companions = {};
+    inventory.itemNumbers = 0;
+
+    if (!inventoryBatch.active) {
+      EventManager.emit(EVENTS.INVENTORY_CHANGED, {
+        oldTotal,
+        newTotal: 0,
+        playFeedbackSound: false,
+      });
+    }
+  },
+
   /**
    * Check if inventory batch is active
    * @returns {boolean} True if inventory batch is active, false otherwise

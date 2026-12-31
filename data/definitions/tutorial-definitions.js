@@ -48,7 +48,8 @@ export default {
       title: 'Your Neighbor',
       text: "Opposite the street is your neighbor's house. He is an old Captain and you became friends over the years. You both barricaded the street when you arrived here. Go over to his house to check on him.",
     },
-    '23-30': {
+    '20-37': {
+      // '23-30'
       title: 'And So It Begins',
       text: "Beyond these barricades, the world has become a dangerous place. You have to survive and reach the Captain's ship in the North within 9 days.",
     },
