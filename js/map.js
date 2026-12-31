@@ -55,10 +55,10 @@ export default {
 
   restoreUncoveredMap: function () {
     const uncoveredCoords = MapManager.currentMap?.uncoveredCoords;
-    if (!mapFog2dCtx || !fogImage.complete || !uncoveredCoords?.length) return;
+    if (!mapFog2dCtx || !fogImage.complete) return;
 
     this.primeCanvas();
-    uncoveredCoords.forEach(([x, y]) => {
+    uncoveredCoords?.forEach(([x, y]) => {
       const uncoverX = Math.floor(x / 4);
       const uncoverY = Math.floor(y / 4);
       uncoverMatrix[uncoverX][uncoverY] = true;
@@ -296,6 +296,7 @@ export default {
   },
 
   primeCanvas: function () {
+    mapFog2dCtx.globalCompositeOperation = 'source-over';
     mapFog2dCtx.drawImage(fogImage, 0, 0, 2135, 2135);
     mapFog2dCtx.globalCompositeOperation = 'destination-out';
     canvasPrimed = true;
