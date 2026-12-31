@@ -31,42 +31,42 @@ todo:
 
 export default {
   events: {
-    '20-38-a': {
+    '19-37-a': {
       title: 'Out Of Supplies',
       text: 'When news about the infection hit the town, panic spread quickly. You bugged out immediately and came here to your safe house. After two weeks you are now running out of supplies.',
     },
-    '20-38-b': {
+    '19-37-b': {
       title: 'First Steps',
       text: 'Search your cabin. There should be some few tools and supplies left. Then check your <u>I</u>nventory and head towards the street.<br><img src="./img/icons/wasd.png">',
     },
-    '22-38': {
+    '21-37': {
       title: 'Gather',
       text: 'There are some trees growing here. You should look around them for useful things and pick everything up. Watch your stats - hunger and thirst are a constant threat in this broken world.',
       highlightObjects: 'tree',
     },
-    '23-38': {
+    '23-37': {
       title: 'Your Neighbor',
       text: "Opposite the street is your neighbor's house. He is an old Captain and you became friends over the years. You both barricaded the street when you arrived here. Go over to his house to check on him.",
     },
-    '23-31': {
+    '23-30': {
       title: 'And So It Begins',
       text: "Beyond these barricades, the world has become a dangerous place. You have to survive and reach the Captain's ship in the North within 9 days.",
     },
-    '23-33-a': {
+    '23-32-a': {
       title: 'Zombie 101',
       text: 'Try to lure Zeds towards you. Attacking them will cause others in the area join the fight. When you walk right into them, they  will attack you first.',
       highlightObjects: 'zombie',
     },
-    '23-33-b': {
+    '23-32-b': {
       title: 'Be prepared',
       text: 'Any weapon is better than no weapon. Check your inventory. Sharp sticks, tools or stones are good – true weapons are better. Check item properties in the Almanac.',
       highlightObjects: 'weapon',
     },
-    '23-41-a': {
+    '23-40-a': {
       title: 'Too late',
       text: 'No ship in sight. The Captain must have left already. Well, since you are here, might as well catch some fish and cook them.<br><img src="./img/tutorial/cooking.png" width="100%" height="auto">',
     },
-    '23-41-b': {
+    '23-40-b': {
       title: 'Locked',
       text: 'The content of the shed should help you craft a fishing rod and campfire. An axe is needed to break the locked door. Or maybe you find the key?<br><img src="./img/card/status-locked.png">',
       highlightObjects: 'container',
@@ -144,8 +144,8 @@ export default {
       highlightObjects: 'signpost',
     },
     'check-the-beach': {
-      title: 'Check the Beach',
-      text: "The letter is from this morning... Maybe the Captain hasn't left yet and the ship is still at the beach?",
+      title: 'Check the Coast',
+      text: "The letter is from this morning... Maybe the Captain hasn't left yet and the ship is still anchored at the bay?",
     },
     'first-inventory': {
       title: 'Almanac',

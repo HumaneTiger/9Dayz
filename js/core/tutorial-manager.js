@@ -32,32 +32,32 @@ export default {
    * @returns {void}
    */
   setupTutorialMap: function () {
-    ObjectFactory.setupBuilding(19, 38, ['log-cabine'], {
+    ObjectFactory.setupBuilding(18, 37, ['log-cabine'], {
       locked: false,
       infested: false,
       additionalGameObjects: [],
       items: LootUtils.forceLootItemList(['drink-1', 'snack-1', 'axe']),
     });
-    ObjectFactory.setupBuilding(27, 37, ['farm-house'], {
+    ObjectFactory.setupBuilding(27, 36, ['farm-house'], {
       locked: false,
       infested: false,
       additionalGameObjects: [],
       items: LootUtils.forceLootItemList(['captains-letter']),
     });
-    ObjectFactory.setupBuilding(26, 37, ['car-1'], {
+    ObjectFactory.setupBuilding(26, 36, ['car-1'], {
       locked: false,
     });
-    ObjectFactory.setupBuilding(22, 41, ['tool-shed'], {
+    ObjectFactory.setupBuilding(22, 40, ['tool-shed'], {
       locked: true,
       infested: false,
       hasKey: true,
       additionalGameObjects: [],
       items: LootUtils.forceLootItemList(['bone-hook', 'rope', 'straw-wheet'], 2),
     });
-    ObjectFactory.setupBuilding(24, 40, ['small-tree'], {
+    ObjectFactory.setupBuilding(24, 39, ['small-tree'], {
       items: LootUtils.forceLootItemList(['stone']),
     });
-    ObjectFactory.setZedAt(23, 33, 1, 4, 8); // normal zed for tutorial
+    ObjectFactory.setZedAt(23, 32, 1, 4, 8); // normal zed for tutorial
   },
 
   setupAllEvents: function () {

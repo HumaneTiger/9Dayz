@@ -42,10 +42,10 @@ export default {
   },
   tutorial: {
     "Captain's House": {
-      coords: [28, 37],
+      coords: [28, 36],
     },
     'Crabs Bay': {
-      coords: [23, 41],
+      coords: [23, 40],
     },
   },
 };

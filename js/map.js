@@ -160,7 +160,7 @@ export default {
 
   updateMapPosition() {
     const mapPosition = MapManager.getMapPosition();
-    map.style.transform = `translate3d(${mapPosition.x}px, ${mapPosition.y}px, 0)`;
+    map.style.transform = `translate3d(${mapPosition.x}px, ${mapPosition.y + mapPosition.offsetY}px, 0)`;
   },
 
   showTargetLocation: function (target, offset = { top: 3, left: 12 }) {

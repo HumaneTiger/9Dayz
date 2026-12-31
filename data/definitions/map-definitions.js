@@ -15,6 +15,7 @@ const mapSize = { width: 49, height: 45 };
  * @property {number} refY - The reference Y coordinate for the map
  * @property {number} x - The actual X coordinate of the map
  * @property {number} y - The actual Y coordinate of the map
+ * @property {number} offsetY - Additional vertical pixel offset applied to the map
  */
 /**
  * @typedef {Object} MapCoordinate
@@ -49,7 +50,8 @@ export default {
       refX: 12,
       refY: 33,
       x: 0,
-      y: -311,
+      y: 0, // war -311
+      offsetY: 0,
     },
     playerStartPosition: {
       x: 18,
@@ -72,11 +74,12 @@ export default {
       refX: 12,
       refY: 33,
       x: 0,
-      y: -311,
+      y: 0,
+      offsetY: 5,
     },
     playerStartPosition: {
-      x: 20,
-      y: 38,
+      x: 19,
+      y: 37,
     },
     shipHotSpot: {
       x: 31,
