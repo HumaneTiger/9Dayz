@@ -224,26 +224,17 @@ export default {
 
   showSquare: function (ev) {
     const viewportRect = document.getElementById('viewport').getBoundingClientRect();
-    const playerPosition = Player.getPlayerPosition();
     let mouseX, mouseY;
 
     if (!squareFreeze) {
       const mapTileSizePx = Props.getGameProp('mapTileSize');
-      mouseX = Math.floor(
-        (ev.clientX - viewportRect.left) / Props.getGameProp('scaleFactor') / mapTileSizePx
-      );
-      mouseY = Math.floor(
-        (ev.clientY - 23 - viewportRect.top) / Props.getGameProp('scaleFactor') / mapTileSizePx
-      );
+      const scaleFactor = Props.getGameProp('scaleFactor');
+      const tileCoordinates = Map.getTileCoordinatesAt(ev.clientX, ev.clientY);
+      mouseX = Math.floor((ev.clientX - viewportRect.left) / scaleFactor / mapTileSizePx);
+      mouseY = Math.floor((ev.clientY - 23 - viewportRect.top) / scaleFactor / mapTileSizePx);
 
-      squareX = mouseX;
-      if (playerPosition.y < 20) {
-        squareY = mouseY;
-      } else if (playerPosition.y > 40) {
-        squareY = mouseY + 21;
-      } else {
-        squareY = mouseY + (21 - (40 - playerPosition.y));
-      }
+      squareX = tileCoordinates.x;
+      squareY = tileCoordinates.y;
       cardConsoleContainer.querySelector('.selected-square').textContent =
         '(' + squareX + ', ' + squareY + ')';
       document.getElementById('square-marker').style.left = mouseX * mapTileSizePx + 'px';

@@ -10,7 +10,6 @@ import {
 import Cards from './cards.js';
 import Map from './map.js';
 import Ui from './ui.js';
-import Viewport from './viewport.js';
 
 const playerPosition = GameState.getGameProp('playerPosition');
 
@@ -94,9 +93,9 @@ export default {
       player.style.top = `${PLAYER_SCREEN_BASELINE_Y}px`;
     }
     if (y < MAP_ZOOM_THRESHOLD_Y) {
-      Viewport.zoomMap(0, MAP_ZOOM_SCALE);
+      Map.zoomMap(0, MAP_ZOOM_SCALE);
     } else {
-      Viewport.resetZoom();
+      Map.resetZoom();
     }
     const cameraY = Math.max(MAP_FOLLOW_MIN_Y, Math.min(MAP_FOLLOW_MAX_Y, y));
     Map.moveMapYTo(cameraY);

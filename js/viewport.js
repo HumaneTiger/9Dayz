@@ -1,32 +1,14 @@
 import { GameState } from './core/index.js';
+import Map from './map.js';
 
 const viewport = document.getElementById('viewport');
 const mapBorder = document.getElementById('map-border');
-
-let zoom = 1;
-let maxZoom = 1.9;
 
 export default {
   init() {
     window.addEventListener('resize', this.resizeViewport.bind(this));
     document.body.addEventListener('wheel', this.handleMouseWheel.bind(this));
     this.resizeViewport();
-  },
-
-  zoomMap: function (deltaY, limitZoom) {
-    if (limitZoom) {
-      if (zoom > limitZoom) zoom = limitZoom;
-      maxZoom = limitZoom;
-    } else if (deltaY > 0) {
-      zoom > 1 ? (zoom -= 0.1) : false;
-    } else if (zoom < maxZoom) {
-      zoom += 0.1;
-    }
-    viewport.querySelector('#maximap .inner').style.transform = 'scale(' + zoom + ')';
-  },
-
-  resetZoom: function () {
-    maxZoom = 1.9;
   },
 
   showMapBorder: function () {
@@ -80,6 +62,6 @@ export default {
     const almanacContainer = target.closest('#almanac');
     if (cardsContainer || almanacContainer) return; // do not zoom when mouse is over cards or almanac container
     ev.stopPropagation();
-    this.zoomMap(ev.deltaY);
+    Map.zoomMap(ev.deltaY);
   },
 };

@@ -7,11 +7,14 @@ const buidingsContainer = document.querySelector('.map .map-buildings');
 const highlightsContainer = document.querySelector('.map .map-highlights');
 
 const map = document.querySelector('#maximap .map');
+const mapInner = document.querySelector('#maximap .inner');
 const mapCover = map.querySelector('.map-cover .cover');
 
 const fogImage = map.querySelector('.map-cover img');
 const mapFog2dCtx = document.getElementById('map-fog').getContext('2d');
 let canvasPrimed = false;
+let zoom = 1;
+let maxZoom = 1.9;
 
 let uncoverMatrix = new Array(15);
 for (var i = 0; i < uncoverMatrix.length; i += 1) {
@@ -29,6 +32,36 @@ export default {
     map.querySelector('.map-high img').src = `./img/map/${mapKey}/high.png`;
     map.querySelector('.map-middle img').src = `./img/map/${mapKey}/middle.png`;
     map.querySelector('.map-low img').src = `./img/map/${mapKey}/low.jpg`;
+  },
+
+  zoomMap: function (deltaY, limitZoom) {
+    if (limitZoom) {
+      if (zoom > limitZoom) zoom = limitZoom;
+      maxZoom = limitZoom;
+    } else if (deltaY > 0) {
+      zoom > 1 ? (zoom -= 0.1) : false;
+    } else if (zoom < maxZoom) {
+      zoom += 0.1;
+    }
+    mapInner.style.transform = `scale(${zoom})`;
+  },
+
+  resetZoom: function () {
+    maxZoom = 1.9;
+  },
+
+  getTileCoordinatesAt: function (clientX, clientY) {
+    const mapRect = map.getBoundingClientRect();
+    const scaleX = mapRect.width / map.offsetWidth;
+    const scaleY = mapRect.height / map.offsetHeight;
+    const mapTileSizePx = Props.getGameProp('mapTileSize');
+    const mapX = (clientX - mapRect.left) / scaleX;
+    const mapY = (clientY - mapRect.top) / scaleY + map.offsetHeight / 2;
+
+    return {
+      x: Math.floor(mapX / mapTileSizePx),
+      y: Math.floor(mapY / mapTileSizePx),
+    };
   },
 
   showScoutMarkerFor: function (cardId) {
