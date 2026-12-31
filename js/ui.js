@@ -317,7 +317,7 @@ export default {
     await TimingUtils.wait(300);
     startScreen.querySelector('.screen__1').classList.add('is--hidden');
     startScreen.querySelector('.screen__2').classList.add('is--hidden');
-    startScreen.querySelector('.screen__letter_tutorial').classList.add('is--hidden');
+    startScreen.querySelector('.screen__letter_tutorial')?.classList.add('is--hidden');
     startScreen.querySelector('.screen__dead').classList.add('is--hidden');
     startScreen.querySelector('.screen__win').classList.add('is--hidden');
     startScreen.querySelector('.screen__quit').classList.remove('is--hidden');
@@ -376,9 +376,9 @@ export default {
 
   closeLetterTutorialScreen: async function () {
     let startScreen = document.getElementById('startscreen');
-    startScreen.querySelector('.screen__quit').classList.add('is--hidden');
     startScreen.style.opacity = 0;
     startScreen.classList.add('is--hidden');
+    startScreen.querySelector('.screen__letter_tutorial').remove();
     this.showUI();
 
     const { x, y } = GameState.getGameProp('playerPosition');

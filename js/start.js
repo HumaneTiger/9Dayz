@@ -436,7 +436,6 @@ export default {
     window.setTimeout(() => {
       startScreen.querySelector('.screen__1').classList.add('is--hidden');
       startScreen.querySelector('.screen__2').classList.add('is--hidden');
-      startScreen.querySelector('.screen__letter_tutorial').classList.add('is--hidden');
       startScreen.querySelector('.screen__win').classList.add('is--hidden');
       startScreen.querySelector('.screen__dead').classList.remove('is--hidden');
       startScreen.style.opacity = 1;
@@ -450,7 +449,6 @@ export default {
     window.setTimeout(() => {
       startScreen.querySelector('.screen__1').classList.add('is--hidden');
       startScreen.querySelector('.screen__2').classList.add('is--hidden');
-      startScreen.querySelector('.screen__letter_tutorial').classList.add('is--hidden');
       startScreen.querySelector('.screen__dead').classList.add('is--hidden');
       startScreen.querySelector('.screen__win').classList.remove('is--hidden');
       startScreen.style.opacity = 1;
