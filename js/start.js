@@ -110,6 +110,7 @@ export default {
 
   initGame: function () {
     Props.setGameProp('tutorial', false);
+    this.initializeRunTime();
     this.initializeRunInventory();
     this.initializeInventorySystems();
     WorldOrchestration.setupMap('start');
@@ -121,6 +122,7 @@ export default {
 
   initTutorial: function () {
     Props.setGameProp('tutorial', true);
+    this.initializeRunTime();
     this.initializeRunInventory();
     this.initializeInventorySystems();
     WorldOrchestration.setupMap('tutorial');
@@ -146,6 +148,24 @@ export default {
       }
     }
     Props.endInventoryBatch();
+  },
+
+  initializeRunTime: function () {
+    const timeConfig = Props.getGameProp('timeConfig');
+    const startHour = timeConfig.startHour;
+    timeConfig.tickCurrent = 0;
+    timeConfig.gameTickThreshold = 4000;
+    Props.setGameProp('timeConfig', timeConfig);
+    Props.setGameProp('startDay', 1);
+    Props.setGameProp('timeMode', 'day');
+    Ui.switchDayNight(5);
+    Props.updateTimeIsUnity({
+      gameTick: 0,
+      gameHours: 24 + startHour,
+      gameDays: 1,
+      todayHours: startHour,
+      todayTime: `${String(startHour).padStart(2, '0')}:00`,
+    });
   },
 
   initializeInventorySystems: function () {

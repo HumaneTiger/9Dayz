@@ -99,6 +99,12 @@ export default {
       console.error('Inventory slots not found!');
       return;
     }
+    [slot1, slot2].forEach(slot => {
+      const weaponName = slot.dataset.item;
+      if (weaponName && !allInventoryWeapons[weaponName]?.amount) {
+        this.resetInventorySlot(slot);
+      }
+    });
     for (let weapon in allInventoryWeapons) {
       const weaponName = allInventoryWeapons[weapon].name;
       // find suitable slot for the weapon in inventory
@@ -147,6 +153,21 @@ export default {
     } else {
       characterContainer.classList.remove('all-slots-filled');
     }
+  },
+
+  resetInventorySlot: function (slot) {
+    const slotNumber = slot.classList.contains('slot-1') ? 'slot-1' : 'slot-2';
+    slot.className = `card weapon ${slotNumber}`;
+    delete slot.dataset.item;
+    slot.querySelector('.attack').textContent = '';
+    slot.querySelector('.shield').textContent = '';
+    slot.querySelector('.distance').textContent = '';
+    slot.querySelector('.durability-penalty')?.classList.remove('is--active');
+    slot.querySelectorAll('.upgrade').forEach(upgrade => {
+      upgrade.classList.add('is--hidden');
+      upgrade.classList.remove('nope');
+      delete upgrade.dataset.item;
+    });
   },
 
   updateInventorySlotUI: function (slot, weaponInstance, weaponName) {

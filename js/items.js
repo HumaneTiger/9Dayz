@@ -282,6 +282,7 @@ export default {
   },
 
   generateInventorySlots: function () {
+    inventoryContainer.querySelector('.inner').replaceChildren();
     for (const item in items) {
       inventoryContainer.querySelector('.inner').insertAdjacentHTML(
         'beforeend',
@@ -356,6 +357,11 @@ export default {
   },
 
   fillInventorySlots: function () {
+    inventoryContainer.querySelectorAll('.slot').forEach(slot => {
+      slot.classList.add('unknown');
+      slot.classList.remove('active', 'inactive', 'already');
+      slot.querySelector('.amount').textContent = '';
+    });
     for (const item in inventory.items) {
       this.fillItemSlot(
         inventoryContainer.querySelectorAll(`.slot.item-${inventory.items[item].name}`),
