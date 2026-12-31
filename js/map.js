@@ -182,14 +182,6 @@ export default {
             }
           }
         });
-      } else if (object.title === 'Waking Up') {
-        if (highlight) {
-          document.getElementById('player').classList.add('highlight');
-          document.getElementById('player-hint').classList.remove('is--hidden');
-        } else {
-          document.getElementById('player').classList.remove('highlight');
-          document.getElementById('player-hint').classList.add('is--hidden');
-        }
       }
     }
   },
@@ -225,6 +217,28 @@ export default {
       );
       MapManager.currentMap.shownLocations.push(target);
     }
+  },
+
+  /**
+   * Reveals a horde warning at the configured map position.
+   * @param {string} hordeId
+   */
+  showHordeWarning: function (hordeId) {
+    const hordePosition = MapManager.currentMap.hordePositions?.[hordeId];
+    if (!hordePosition) return;
+
+    const alreadyShown = [...buidingsContainer.querySelectorAll('.horde-warning')].some(
+      warning => warning.dataset.hordeId === hordeId
+    );
+    if (alreadyShown) return;
+
+    const mapTileSizePx = Props.getGameProp('mapTileSize');
+    const warning = document.createElement('div');
+    warning.className = 'horde-warning';
+    warning.dataset.hordeId = hordeId;
+    warning.style.left = `${Math.round((hordePosition.x + 0.5) * mapTileSizePx - 60)}px`;
+    warning.style.top = `${Math.round((hordePosition.y + 0.5) * mapTileSizePx - 60)}px`;
+    buidingsContainer.append(warning);
   },
 
   mapUncoverAt: function (x, y) {
