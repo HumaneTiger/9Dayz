@@ -221,6 +221,8 @@ export default {
   },
 
   restoreCheckpoint: function (saveCheckpoint) {
+    const activeMapKey = Checkpoint.restoreMapStates(saveCheckpoint);
+    WorldOrchestration.setupMap(activeMapKey);
     Checkpoint.restore(saveCheckpoint);
     RngUtils.init(Props.getGameProp('gameSeed'));
     this.initializeGameplaySystems();

@@ -7,6 +7,7 @@ import Ui from './ui.js';
 import Map from './map.js';
 import AlmanacManager from './core/almanac-manager.js';
 import { CompanionManager, MapManager, ShipManager } from './core/index.js';
+import WorldState from './core/world-state.js';
 
 export default {
   /**
@@ -70,10 +71,10 @@ export default {
       almanac: AlmanacManager.getKnownContent(),
 
       // ===== MAP =====
-      // Uncovered fog-of-war coordinates for the active map
-      map: MapManager.currentMap.uncoveredCoords.slice(),
-      // Target location names revealed on the map (shown via signposts)
-      shownLocations: MapManager.currentMap.shownLocations.slice(),
+      // Active map identity and all visited maps' state, including their paths
+      mapKey: MapManager.currentMapKey,
+      mapWorldStates: WorldState.getMapWorldStatesSnapshot(),
+      nextObjectId: WorldState.getNextObjectIdValue(),
 
       // ===== SHIP =====
       shipTime: ShipManager.getShipProps().time,
@@ -98,6 +99,19 @@ export default {
         .querySelector('li.mixed .game-saved')
         .classList.remove('active');
     }, 3000);
+  },
+
+  /**
+   * Restores map-specific state before the map's visuals and gameplay systems initialize.
+   * @param {object} checkpoint - The saved checkpoint data
+   * @returns {string} - The restored active map key
+   */
+  restoreMapStates: function (checkpoint) {
+    return WorldState.restoreMapWorldStates(
+      checkpoint.mapWorldStates,
+      checkpoint.mapKey,
+      checkpoint.nextObjectId
+    );
   },
 
   /**
@@ -169,10 +183,6 @@ export default {
         Props.setObjectsIdCounter(checkpoint.objectsIdCounter);
         Props.setZedCounter(checkpoint.zedCounter);
       }
-    } else {
-      // Fallback for old save files: regenerate fresh (loses state)
-      MapManager.setupAllBuildings();
-      MapManager.setupAllZeds();
     }
     // Game seed
     if (checkpoint.gameSeed) {
@@ -244,14 +254,10 @@ export default {
     }
 
     // ===== MAP =====
-    // Restore fog-of-war by replaying each uncovered coord through mapUncoverAt
-    if (checkpoint.map) {
-      checkpoint.map.forEach(([x, y]) => Map.mapUncoverAt(x, y));
-    }
-    // Restore revealed target location pins on the map
-    if (checkpoint.shownLocations) {
-      checkpoint.shownLocations.forEach(name => Map.showTargetLocation(name));
-    }
+    // The map state contains exploration data; redraw its location pins after map setup.
+    const shownLocations = MapManager.currentMap.shownLocations.slice();
+    MapManager.currentMap.shownLocations.length = 0;
+    shownLocations.forEach(name => Map.showTargetLocation(name));
 
     return true;
   },

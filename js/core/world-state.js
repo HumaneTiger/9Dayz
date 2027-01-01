@@ -90,6 +90,72 @@ export default {
 
   getMapWorldState,
 
+  /**
+   * Creates a JSON-safe snapshot of every map visited in this run.
+   * @returns {Record<string, Object>}
+   */
+  getMapWorldStatesSnapshot: function () {
+    return Object.fromEntries(
+      Object.entries(mapWorldStates).map(([mapKey, state]) => [
+        mapKey,
+        {
+          map: {
+            paths: state.map.paths,
+            mapPosition: state.map.mapPosition,
+            uncoveredCoords: state.map.uncoveredCoords,
+            shownLocations: state.map.shownLocations,
+          },
+          objects: state.objects,
+          objectIdsAt: state.objectIdsAt,
+          zedCounter: state.zedCounter,
+          initialized: state.initialized,
+        },
+      ])
+    );
+  },
+
+  /**
+   * Restores saved map states and activates the checkpoint's current map.
+   * @param {Record<string, any>} savedMapStates
+   * @param {string} mapKey
+   * @param {number|undefined} savedNextObjectId
+   * @returns {string}
+   */
+  restoreMapWorldStates: function (savedMapStates, mapKey, savedNextObjectId) {
+    Object.keys(mapWorldStates).forEach(key => delete mapWorldStates[key]);
+
+    Object.entries(savedMapStates ?? {}).forEach(([key, savedState]) => {
+      if (!MapDefinitions[key] || !savedState?.map) return;
+
+      const state = createMapWorldState(key);
+      const savedMap = savedState.map;
+      if (Array.isArray(savedMap.paths)) state.map.paths = savedMap.paths;
+      if (savedMap.mapPosition) {
+        state.map.mapPosition = { ...state.map.mapPosition, ...savedMap.mapPosition };
+      }
+      if (Array.isArray(savedMap.uncoveredCoords)) {
+        state.map.uncoveredCoords = savedMap.uncoveredCoords;
+      }
+      if (Array.isArray(savedMap.shownLocations)) {
+        state.map.shownLocations = savedMap.shownLocations;
+      }
+      if (Array.isArray(savedState.objects)) state.objects = savedState.objects;
+      if (Array.isArray(savedState.objectIdsAt)) state.objectIdsAt = savedState.objectIdsAt;
+      if (typeof savedState.zedCounter === 'number') state.zedCounter = savedState.zedCounter;
+      state.initialized = savedState.initialized === true && Array.isArray(savedMap.paths);
+      mapWorldStates[key] = state;
+    });
+
+    const restoredMapKey = MapDefinitions[mapKey] ? mapKey : 'start';
+    getMapWorldState(restoredMapKey);
+    activeMapKey = restoredMapKey;
+    nextObjectId =
+      typeof savedNextObjectId === 'number' && Number.isInteger(savedNextObjectId)
+        ? savedNextObjectId
+        : 0;
+    return restoredMapKey;
+  },
+
   isActiveMapInitialized: function () {
     return getMapWorldState(activeMapKey).initialized;
   },
