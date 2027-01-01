@@ -79,6 +79,7 @@ var game = {
   viewMode: '',
   scaleFactor: 0,
   tutorial: false,
+  tutorialFollowUp: false,
   battle: false,
   tutorialBattle: false,
   tutorialIntro: false,

@@ -50,6 +50,7 @@ export default {
 
       // ===== TUTORIAL =====
       tutorial: Props.getGameProp('tutorial'),
+      tutorialFollowUp: Props.getGameProp('tutorialFollowUp'),
       // Tutorial progression flags - track first occurrence of events
       firstUserInteraction: Props.getGameProp('firstUserInteraction'),
       firstFight: Props.getGameProp('firstFight'),
@@ -218,6 +219,8 @@ export default {
 
     // ===== TUTORIAL =====
     if (checkpoint.tutorial !== undefined) Props.setGameProp('tutorial', checkpoint.tutorial);
+    if (checkpoint.tutorialFollowUp !== undefined)
+      Props.setGameProp('tutorialFollowUp', checkpoint.tutorialFollowUp);
     // Restore tutorial progression flags
     if (checkpoint.firstUserInteraction !== undefined)
       Props.setGameProp('firstUserInteraction', checkpoint.firstUserInteraction);

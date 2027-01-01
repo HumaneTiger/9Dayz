@@ -295,7 +295,10 @@ export default {
 
   addSpecialEventCards: function () {
     /* candidates for event bus */
-    if (GameState.getGameProp('tutorial')) {
+    if (
+      GameState.getGameProp('tutorial') ||
+      GameState.getGameProp('tutorialFollowUp')
+    ) {
       const specialEventObjectIds = Tutorial.checkForSpecialEvents();
       specialEventObjectIds?.forEach(objectId => {
         this.addSingleSpecialEventCard(objectId);

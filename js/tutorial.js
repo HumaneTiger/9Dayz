@@ -2,13 +2,7 @@ import Props from './props.js';
 import Player from './player.js';
 import Audio from './audio.js';
 import TimingUtils from './utils/timing-utils.js';
-import {
-  TutorialManager,
-  CardsManager,
-  PlayerManager,
-  InventoryManager,
-  MapManager,
-} from './core/index.js';
+import { TutorialManager, CardsManager, PlayerManager, InventoryManager } from './core/index.js';
 import { CardsDefinitions } from '../data/index.js';
 
 let battleTutorialStep = 0,
@@ -153,7 +147,7 @@ export default {
   checkForSpecialEvents: function () {
     let specialEventObjectIds = [];
 
-    if (Props.getGameProp('tutorial')) {
+    if (Props.getGameProp('tutorial') || Props.getGameProp('tutorialFollowUp')) {
       const playerPosition = Player.getPlayerPosition();
       const crafting = Props.getCrafting();
       CardsManager.getCardDeck().forEach(card => {
@@ -187,7 +181,7 @@ export default {
           specialEventObjectIds.push(objectId);
         }
         if (
-          MapManager.currentMapKey !== 'tutorial' &&
+          Props.getGameProp('tutorialFollowUp') &&
           object.zednearby &&
           !Props.getGameProp('firstZedNearby')
         ) {
@@ -233,7 +227,7 @@ export default {
       });
 
       if (
-        MapManager.currentMapKey !== 'tutorial' &&
+        Props.getGameProp('tutorialFollowUp') &&
         crafting.total &&
         !Props.getGameProp('firstAxeCraft') &&
         InventoryManager.inventoryContains('tape') &&
