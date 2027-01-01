@@ -114,7 +114,6 @@ export default {
     this.initializeRunInventory();
     this.initializeInventorySystems();
     WorldOrchestration.setupMap('start');
-    this.setupMapEvents();
     this.spawnStartingCompanion();
     this.initializePlayerStats(75);
     this.initializeGameplaySystems();
@@ -122,12 +121,12 @@ export default {
 
   initTutorial: function () {
     Props.setGameProp('tutorial', true);
+    Props.setGameProp('tutorialFollowUp', false);
     this.initializeRunTime();
     this.initializeRunInventory();
     this.initializeInventorySystems();
     WorldOrchestration.setupMap('tutorial');
     TutorialManager.setupTutorialMap();
-    this.setupMapEvents();
     this.initializePlayerStats(100);
     this.initializeGameplaySystems();
   },
@@ -177,10 +176,6 @@ export default {
     Crafting.checkCraftingPrerequisits();
   },
 
-  setupMapEvents: function () {
-    TutorialManager.setupAllEvents();
-  },
-
   spawnStartingCompanion: function () {
     if (Props.getGameProp('character') === 'furbuddy') {
       const playerPosition = Props.getGameProp('playerPosition');
@@ -208,6 +203,8 @@ export default {
   },
 
   endTutorial: function () {
+    Props.setGameProp('tutorial', false);
+    Props.setGameProp('tutorialFollowUp', true);
     Props.pauseGame(true);
     Ui.hideUI();
     Map.clearMapView();

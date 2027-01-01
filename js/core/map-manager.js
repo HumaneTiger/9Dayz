@@ -9,6 +9,7 @@
 import {
   BuildingInstances,
   ZombieInstances,
+  EventInstances,
   PathInstances,
   ShipInstances,
   PathUtils,
@@ -83,6 +84,13 @@ export default {
     // Setup all NPCs
     // for now this is only the captain
     ObjectFactory.spawnNpc('the-captain', 32, 6);
+  },
+
+  /** Initializes the coordinate events configured for the active map. */
+  setupMapEvents: function () {
+    EventInstances[this.currentMapKey].forEach(event => {
+      ObjectFactory.setEventAt(event.x, event.y, event.title, event.text, event.highlightObjects);
+    });
   },
 
   /**
@@ -180,7 +188,7 @@ export default {
   },
 
   /**
-  * @returns {MapCoordinate | undefined} - the ship hot spot, if this map has one
+   * @returns {MapCoordinate | undefined} - the ship hot spot, if this map has one
    */
   getShipHotSpot: function () {
     return this.currentMap.shipHotSpot;

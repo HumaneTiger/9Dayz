@@ -26,6 +26,7 @@ export default {
       MapManager.setupAllBuildings();
       MapManager.setupAllZeds();
       MapManager.setupAllNpc();
+      MapManager.setupMapEvents();
       MapManager.markCurrentMapInitialized();
     }
 

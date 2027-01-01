@@ -1,7 +1,5 @@
 // @ts-check
-/**
- * @import { TutorialEvent, SpecialEvent } from '../../data/definitions/tutorial-definitions.js'
- */
+/** @import { SpecialEvent } from '../../data/definitions/tutorial-definitions.js' */
 
 import { LootUtils, TutorialDefinitions } from '../../data/index.js';
 import ObjectFactory from './object-factory.js';
@@ -12,13 +10,6 @@ import Props from '../props.js';
  */
 
 export default {
-  /**
-   * @returns {Record<string, TutorialEvent>}
-   */
-  getTutorialEvents: function () {
-    return TutorialDefinitions.events;
-  },
-
   /**
    * @returns {Record<string, SpecialEvent>}
    */
@@ -59,23 +50,6 @@ export default {
     });
     ObjectFactory.setZedAt(23, 32, 1, 6, 8);
     ObjectFactory.setZedAt(22, 32, 1, 2, 4);
-  },
-
-  setupAllEvents: function () {
-    const events = this.getTutorialEvents();
-    for (var event in events) {
-      if (Props.getGameProp('tutorial') || events[event].showAlways) {
-        const x = parseInt(event.split('-')[0]);
-        const y = parseInt(event.split('-')[1]);
-        Props.setEventAt(
-          x,
-          y,
-          events[event].title,
-          events[event].text,
-          events[event].highlightObjects
-        );
-      }
-    }
   },
 
   /**
