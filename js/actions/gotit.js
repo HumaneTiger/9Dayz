@@ -4,7 +4,7 @@ import Cards from '../cards.js';
 import Start from '../start.js';
 import ActionsOrchestration from '../actions-orchestration.js';
 
-export default function gotIt(cardId) {
+export default async function gotIt(cardId) {
   const object = Props.getObject(cardId);
   const isTutorialCompletionCard = object && object.title === 'And So It Begins';
   ActionsOrchestration.endAction(cardId);
@@ -13,6 +13,6 @@ export default function gotIt(cardId) {
   Player.updatePlayer(true);
   Cards.renderCardDeck();
   if (isTutorialCompletionCard) {
-    Start.endTutorial();
+    await Start.endTutorial();
   }
 }

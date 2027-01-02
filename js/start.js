@@ -202,19 +202,20 @@ export default {
     }
   },
 
-  endTutorial: function () {
+  endTutorial: async function () {
     Props.setGameProp('tutorial', false);
     Props.setGameProp('tutorialFollowUp', true);
     Props.pauseGame(true);
     Ui.hideUI();
-    Map.clearMapView();
-    Cards.clearCardDeck();
-
-    startscreenContainer.classList.remove('is--hidden');
-    startscreenContainer.style.opacity = 1;
-    document.querySelector('#startscreen .screen__1')?.classList.add('is--hidden');
+    await TimingUtils.wait(300);
     this.chooseCharacter();
     this.initCharacterSelection();
+    startscreenContainer.classList.remove('is--hidden');
+    void startscreenContainer.offsetWidth; // force style/layout calculation
+    startscreenContainer.style.opacity = 1;
+    await TimingUtils.wait(1000);
+    Map.clearMapView();
+    Cards.clearCardDeck();
   },
 
   restoreCheckpoint: function (saveCheckpoint) {
@@ -379,11 +380,13 @@ export default {
   },
 
   chooseCharacter: function () {
+    document.querySelector('#startscreen .screen__1').classList.add('is--hidden');
     document.querySelector('#startscreen .screen__2').classList.add('is--hidden');
     document.querySelector('#startscreen .screen__2a').classList.remove('is--hidden');
   },
 
   startReal: function () {
+    document.querySelector('#startscreen .screen__1').classList.add('is--hidden');
     document.querySelector('#startscreen .screen__2').classList.add('is--hidden');
     document.querySelector('#startscreen .screen__2a').classList.add('is--hidden');
     this.startGame();

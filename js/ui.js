@@ -565,18 +565,23 @@ export default {
 
   showNewDay: async function (hour, force) {
     const time = Props.getGameProp('timeIsUnity');
+    const dayTeaser = document.getElementById('day-teaser');
+    if (!dayTeaser || !time) {
+      return;
+    }
+    const teaserContent =
+      time.gameDays === 1 && Props.getGameProp('tutorial') === true
+        ? 'Tutorial'
+        : 'Day <span>' + time.gameDays + '</span>';
     if (force || (time.gameDays > Props.getGameProp('startDay') && hour === 7)) {
-      const dayTeaser = document.getElementById('day-teaser');
-      if (dayTeaser) {
-        dayTeaser.querySelector('.content').innerHTML = 'Day <span>' + time.gameDays + '</span>';
-        dayTeaser.classList.add('open');
-        dayTeaser.style.zIndex = '60';
-        await TimingUtils.wait(2500);
-        dayTeaser.querySelector('.content').style.transitionDelay = '0';
-        dayTeaser.classList.remove('open');
-        await TimingUtils.wait(1000);
-        dayTeaser.removeAttribute('style');
-      }
+      dayTeaser.querySelector('.content').innerHTML = teaserContent;
+      dayTeaser.classList.add('open');
+      dayTeaser.style.zIndex = '60';
+      await TimingUtils.wait(2500);
+      dayTeaser.querySelector('.content').style.transitionDelay = '0';
+      dayTeaser.classList.remove('open');
+      await TimingUtils.wait(1000);
+      dayTeaser.removeAttribute('style');
     }
   },
 

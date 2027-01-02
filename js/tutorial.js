@@ -40,7 +40,7 @@ export default {
     `
       );
     }
-    await TimingUtils.wait(1500);
+    await TimingUtils.wait(4000);
     Props.setGameProp('tutorialIntro', true);
     document.querySelector('.intro-tutorial-step-1').classList.add('is--active');
     document.querySelector('.hint-continue').classList.remove('is--hidden');
