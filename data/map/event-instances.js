@@ -71,7 +71,7 @@ export default {
       x: 23,
       y: 32,
       title: 'Zombie 101',
-      text: 'Try to lure single Zeds towards you. An Attack will cause others in the area join the fight. When you walk right into them, they  will attack you first.',
+      text: "You can try to lure a single Zed into a fight, but there's no guarantee it'll work. Attack to engage for sure – but all nearby Zeds will join the fight! When you walk into them, they  will attack you first.",
       highlightObjects: 'zombie',
     },
     {
